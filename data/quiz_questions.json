@@ -1,9 +1,10 @@
 {
   "title": "Agentic AI Knowledge Checks",
-  "description": "Test your understanding of agents vs chatbots, loops, and business applications.",
+  "description": "Instant-feedback quizzes — hospitality, e-commerce & online business. Wrong answers welcome; reflection is the point.",
   "questions": [
     {
       "id": "q1",
+      "sector": "general",
       "question": "What is the main difference between a chatbot and an agentic AI system?",
       "options": [
         "Chatbots use larger models",
@@ -12,10 +13,13 @@
         "Chatbots cannot answer questions"
       ],
       "correct_index": 1,
-      "explanation": "Agents run a full loop and take actions in the world (APIs, DBs, workflows). Chatbots typically generate text responses without autonomous tool use or reflection."
+      "explanation": "Agents run a full loop and take actions in the world (APIs, DBs, workflows). Chatbots typically generate text responses without autonomous tool use or reflection.",
+      "fun_correct": "🎯 Core concept unlocked! This is slide 1 of your consulting deck.",
+      "fun_wrong": "😅 Classic trap — 'bigger model' ≠ 'agent'. Review the Home page comparison!"
     },
     {
       "id": "q2",
+      "sector": "general",
       "question": "In the agent loop, what does the 'Reflect' step accomplish?",
       "options": [
         "Deletes all memory",
@@ -24,10 +28,13 @@
         "Trains a new model from scratch"
       ],
       "correct_index": 1,
-      "explanation": "Reflection is structured self-critique — evaluating whether the action met success criteria before updating memory."
+      "explanation": "Reflection is structured self-critique — evaluating whether the action met success criteria before updating memory.",
+      "fun_correct": "🪞 Reflection mastery! Marco's inner critic approves.",
+      "fun_wrong": "🤔 Reflect ≠ retrain. Try the Reflection Demo to see it live!"
     },
     {
       "id": "q3",
+      "sector": "general",
       "question": "Why does 'Improve / Memory Update' reduce prompt dependency?",
       "options": [
         "It makes the model smaller",
@@ -36,10 +43,58 @@
         "It only works for e-commerce"
       ],
       "correct_index": 1,
-      "explanation": "When agents encode playbooks (e.g. extension_request → loyalty_check), they need fewer tokens of instruction next time."
+      "explanation": "When agents encode playbooks (e.g. extension_request → loyalty_check), they need fewer tokens of instruction next time.",
+      "fun_correct": "📈 You get compound learning — the consulting ROI story writes itself.",
+      "fun_wrong": "📚 Memory ≠ smaller models. Watch prompt dependency drop in the Reflection Demo."
     },
     {
       "id": "q4",
+      "sector": "hospitality",
+      "question": "Outpost-style hostel: guest asks to extend 2 nights via WhatsApp. What's the MOST agentic first action?",
+      "options": [
+        "Reply 'Please contact reception during business hours'",
+        "Check PMS availability, then hold a bunk and offer an activity bundle",
+        "Forward the message to a human and forget about it",
+        "Send the WiFi password"
+      ],
+      "correct_index": 1,
+      "explanation": "An agent perceives the request, plans (check PMS + pricing), and acts (hold bunk + upsell). That's the full loop — not a deflection message.",
+      "fun_correct": "🏝️ Marco would hire you. PMS + hold + upsell = agentic hospitality.",
+      "fun_wrong": "😅 That's what a polite refrigerator would say. Try the Loop Explorer on hospitality!"
+    },
+    {
+      "id": "q5",
+      "sector": "ecommerce",
+      "question": "Customer reports damaged jacket (order #4821). What should the agent do FIRST?",
+      "options": [
+        "Ask them to wait 5-7 business days for review",
+        "Pull order history, verify photos, authorize replacement",
+        "Close the ticket as 'resolved'",
+        "Send a generic FAQ link"
+      ],
+      "correct_index": 1,
+      "explanation": "Agents perceive (ticket + photos), plan (verify + policy check), act (authorize replacement). Nina's playbook: photo_verify → instant_replace.",
+      "fun_correct": "🛒 Nina's damage-claim playbook in action. Clients pay for this speed.",
+      "fun_wrong": "📦 'Wait 5-7 days' is pre-agent thinking. Check Business Examples → e-commerce."
+    },
+    {
+      "id": "q6",
+      "sector": "online",
+      "question": "SaaS user stuck on Step 3 for 8 minutes. Best agent intervention?",
+      "options": [
+        "Send a 10-page PDF manual",
+        "Detect friction in analytics, send targeted 90-sec video + resend invite",
+        "Assume they'll figure it out eventually",
+        "Delete their account"
+      ],
+      "correct_index": 1,
+      "explanation": "Dex's pattern: perceive (analytics signal) → plan (video + resend) → act (in-app nudge). Short, contextual help beats documentation dumps.",
+      "fun_correct": "💻 Dex celebrates. Step 3 rescue = churn prevention 101.",
+      "fun_wrong": "🤔 PDFs are where onboarding dreams go to die. Try the online biz examples!"
+    },
+    {
+      "id": "q7",
+      "sector": "general",
       "question": "Which scenario best fits multi-agent collaboration?",
       "options": [
         "A single FAQ bot",
@@ -48,10 +103,13 @@
         "Reading a static PDF"
       ],
       "correct_index": 1,
-      "explanation": "Multi-agent systems split specialized roles and coordinate handoffs — common in hostel ops and complex support flows."
+      "explanation": "Multi-agent systems split specialized roles and coordinate handoffs — common in hostel ops and complex support flows.",
+      "fun_correct": "🤝 Handoffs = real ops. Hostel groups live this daily.",
+      "fun_wrong": "🤔 One bot ≠ multi-agent. See Architecture → Multi-Agent Collaboration."
     },
     {
-      "id": "q5",
+      "id": "q8",
+      "sector": "hospitality",
       "question": "What does 'local-first resilience' mean for a hostel in the Philippines?",
       "options": [
         "Never using the internet",
@@ -60,7 +118,9 @@
         "Running everything on one laptop forever"
       ],
       "correct_index": 1,
-      "explanation": "Local-first design keeps critical workflows running with cached policies and offline queues, syncing when connectivity returns."
+      "explanation": "Local-first design keeps critical workflows running with cached policies and offline queues, syncing when connectivity returns.",
+      "fun_correct": "🛡️ El Nido WiFi tested this. You get it.",
+      "fun_wrong": "📡 Local-first ≠ offline forever. Architecture page has the full picture."
     }
   ]
 }

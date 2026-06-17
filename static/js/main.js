@@ -39,3 +39,20 @@ async function apiPost(url, body) {
   }
   return res.json();
 }
+
+/** Animate thinking lines one-by-one into a container element. */
+async function animateThinking(container, lines, delayMs = 400) {
+  container.innerHTML = '';
+  for (let i = 0; i < lines.length; i++) {
+    const line = document.createElement('div');
+    line.className = 'thinking-line';
+    line.style.animationDelay = '0ms';
+    line.textContent = lines[i];
+    container.appendChild(line);
+    await delay(delayMs);
+  }
+}
+
+function delay(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}

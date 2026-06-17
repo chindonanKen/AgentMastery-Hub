@@ -6,13 +6,13 @@
   <header class="mb-10">
     <h1 class="text-3xl font-bold mb-2">Reflection & Self-Improvement Demo</h1>
     <p class="text-slate-600 dark:text-slate-400 max-w-3xl">
-      Enter a business task and watch the agent draft an initial response, then improve it through
-      2–3 reflection iterations. Notice how <strong>prompt dependency drops</strong> as memory grows.
+      Enter a real business task. Watch <strong>Marco</strong> (hostels), <strong>Nina</strong> (e-commerce),
+      or <strong>Dex</strong> (SaaS) draft, roast their own work, and improve — with visible thinking and
+      dropping prompt dependency.
     </p>
   </header>
 
   <div class="grid lg:grid-cols-3 gap-8">
-    <!-- Input panel -->
     <div class="lg:col-span-1 space-y-4">
       <div class="card">
         <h2 class="font-semibold mb-4">Your Task</h2>
@@ -21,12 +21,15 @@
 
         <label class="block text-sm font-medium mt-4 mb-2">Sector</label>
         <select id="sector-select" class="input-field w-full">
-          <option value="hospitality">🏝️ Hospitality</option>
-          <option value="ecommerce">🛒 E-Commerce</option>
-          <option value="online">💻 Online Business</option>
+          <option value="hospitality">🏝️ Hospitality (Marco)</option>
+          <option value="ecommerce">🛒 E-Commerce (Nina)</option>
+          <option value="online">💻 Online Business (Dex)</option>
         </select>
 
-        <button type="button" id="run-reflection" class="btn-primary w-full mt-4">Run Reflection Loop</button>
+        <button type="button" id="run-reflection" class="btn-primary w-full mt-4">
+          ▶ Run Reflection Loop
+        </button>
+        <p class="text-xs text-slate-500 mt-2 text-center">3 iterations · thinking visible · memory grows</p>
       </div>
 
       <div class="card">
@@ -42,22 +45,25 @@
       </div>
     </div>
 
-    <!-- Output panel -->
     <div class="lg:col-span-2">
+      <!-- Agent badge (shown during run) -->
+      <div id="agent-badge" class="agent-badge mb-4 hidden"></div>
+
       <div id="prompt-meter" class="card mb-4 hidden">
         <div class="flex justify-between text-sm mb-2">
           <span>Prompt dependency</span>
           <span id="prompt-value">95%</span>
         </div>
-        <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-          <div id="prompt-bar" class="h-full bg-gradient-to-r from-orange-500 to-green-500 transition-all duration-700" style="width: 95%"></div>
+        <div class="progress-bar-track">
+          <div id="prompt-bar" class="progress-bar-fill" style="width: 95%"></div>
         </div>
-        <p class="text-xs text-slate-500 mt-2">Lower is better — memory replaces long instructions.</p>
+        <p class="text-xs text-slate-500 mt-2">Lower = agent relies on memory, not mega-prompts</p>
       </div>
 
       <div id="reflection-output" class="space-y-4">
         <div class="card text-center text-slate-500 dark:text-slate-400 py-12">
-          Run a task to see initial output and reflection iterations.
+          <span class="text-4xl block mb-3">🪞</span>
+          Pick a preset or enter a task — then watch the agent think, fail, reflect, and improve.
         </div>
       </div>
     </div>

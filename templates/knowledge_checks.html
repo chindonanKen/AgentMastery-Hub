@@ -6,19 +6,23 @@
   <header class="mb-10 text-center">
     <h1 class="text-3xl font-bold mb-2">{{ quiz.title }}</h1>
     <p class="text-slate-600 dark:text-slate-400">{{ quiz.description }}</p>
-    <p id="quiz-score" class="mt-4 text-sm font-medium hidden"></p>
+    <div id="quiz-score" class="score-ring mt-4 hidden mx-auto"></div>
+    <p id="quiz-streak" class="text-xs text-slate-500 mt-2 hidden"></p>
   </header>
 
   <div id="quiz-container" class="space-y-6">
     {% for q in quiz.questions %}
-    <div class="card quiz-question" data-question-id="{{ q.id }}">
+    <div class="card quiz-question" data-question-id="{{ q.id }}" data-sector="{{ q.sector | default('general') }}">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="quiz-sector-tag">{{ q.sector | default('general') }}</span>
+      </div>
       <p class="font-medium mb-4"><span class="text-brand-500">Q{{ loop.index }}.</span> {{ q.question }}</p>
       <div class="space-y-2">
         {% for option in q.options %}
         <button type="button"
                 class="quiz-option w-full text-left p-3 rounded-lg border border-slate-200 dark:border-slate-600 hover:border-brand-500 transition-colors text-sm"
                 data-index="{{ loop.index0 }}">
-          {{ option }}
+          <span class="mr-2 text-slate-400">{{ ['A','B','C','D'][loop.index0] }}.</span>{{ option }}
         </button>
         {% endfor %}
       </div>
@@ -27,8 +31,14 @@
     {% endfor %}
   </div>
 
+  <div id="quiz-complete" class="card mt-8 text-center hidden">
+    <span class="text-4xl block mb-2">🎓</span>
+    <h3 class="font-bold text-lg" id="complete-msg"></h3>
+    <p class="text-sm text-slate-500 mt-2">Reset to try again or share your score with Grok!</p>
+  </div>
+
   <div class="text-center mt-8">
-    <button type="button" id="reset-quiz" class="btn-secondary">Reset Quiz</button>
+    <button type="button" id="reset-quiz" class="btn-secondary">↺ Reset Quiz</button>
   </div>
 </section>
 {% endblock %}

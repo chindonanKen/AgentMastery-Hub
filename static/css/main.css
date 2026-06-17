@@ -1,6 +1,5 @@
 /**
- * AgentMastery Hub — custom styles
- * Plain CSS (Tailwind CDN handles utilities; these are component classes).
+ * AgentMastery Hub — custom styles + interactive animations
  */
 
 html {
@@ -29,12 +28,18 @@ html {
   font-weight: 600;
   color: #fff;
   background: #0284c7;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: #0369a1;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
@@ -45,20 +50,12 @@ html {
   border-radius: 0.75rem;
   font-weight: 600;
   border: 1px solid #cbd5e1;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s;
 }
 
-.dark .btn-secondary {
-  border-color: #475569;
-}
-
-.btn-secondary:hover {
-  background: #f1f5f9;
-}
-
-.dark .btn-secondary:hover {
-  background: #1e293b;
-}
+.dark .btn-secondary { border-color: #475569; }
+.btn-secondary:hover { background: #f1f5f9; transform: translateY(-1px); }
+.dark .btn-secondary:hover { background: #1e293b; }
 
 .input-field {
   padding: 0.625rem 1rem;
@@ -80,6 +77,7 @@ html {
   box-shadow: 0 0 0 2px #0ea5e9;
 }
 
+/* Loop explorer */
 .loop-step-btn.active {
   border-color: #0ea5e9 !important;
   background: rgba(14, 165, 233, 0.1);
@@ -92,39 +90,198 @@ html {
   background: rgba(34, 197, 94, 0.05);
 }
 
+.loop-step-btn.pulse-hint {
+  animation: pulseHint 1.5s ease infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); }
+}
+
+.loop-connector {
+  width: 2rem;
+  height: 3px;
+  background: #e2e8f0;
+  align-self: center;
+  transition: background 0.4s;
+}
+
+.dark .loop-connector { background: #475569; }
+.loop-connector.filled { background: #0ea5e9; }
+
+.progress-bar-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dark .progress-bar-track { background: #334155; }
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, #22c55e);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
 .sector-btn.active-sector {
   background: rgba(14, 165, 233, 0.1);
   border-color: #0ea5e9;
   color: #0284c7;
 }
 
-.dark .sector-btn.active-sector {
-  color: #38bdf8;
+.dark .sector-btn.active-sector { color: #38bdf8; }
+
+/* Agent thinking bubbles */
+.thinking-panel {
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px dashed rgba(14, 165, 233, 0.3);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.dark .thinking-panel {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.thinking-line {
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: thinkingIn 0.4s ease forwards;
+  font-size: 0.8125rem;
+  color: #64748b;
+  padding: 0.25rem 0;
+  font-family: ui-monospace, monospace;
+}
+
+.dark .thinking-line { color: #94a3b8; }
+
+@keyframes thinkingIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.agent-quip {
+  background: rgba(250, 204, 21, 0.12);
+  border-left: 3px solid #eab308;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.dark .agent-quip {
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.critique-box {
+  background: rgba(239, 68, 68, 0.06);
+  border-left: 3px solid #ef4444;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.dark .critique-box { background: rgba(239, 68, 68, 0.1); }
+
+.phase-card {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: phaseIn 0.5s ease forwards;
+}
+
+@keyframes phaseIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quiz instant feedback */
+.quiz-option {
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+
+.quiz-option:not(.disabled):hover {
+  transform: translateX(4px);
 }
 
 .quiz-option.correct {
   border-color: #22c55e !important;
   background: rgba(34, 197, 94, 0.1);
   color: #15803d;
+  animation: correctPop 0.4s ease;
 }
 
-.dark .quiz-option.correct {
-  color: #4ade80;
-}
+.dark .quiz-option.correct { color: #4ade80; }
 
 .quiz-option.incorrect {
   border-color: #ef4444 !important;
   background: rgba(239, 68, 68, 0.1);
   color: #b91c1c;
+  animation: shake 0.4s ease;
 }
 
-.dark .quiz-option.incorrect {
-  color: #f87171;
+.dark .quiz-option.incorrect { color: #f87171; }
+
+.quiz-option.disabled { pointer-events: none; opacity: 0.85; }
+
+@keyframes correctPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 
-.quiz-option.disabled {
-  pointer-events: none;
-  opacity: 0.7;
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.quiz-feedback {
+  animation: fadeIn 0.35s ease;
+}
+
+.quiz-feedback.fun-correct {
+  background: rgba(34, 197, 94, 0.1) !important;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.quiz-feedback.fun-wrong {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.quiz-sector-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.15);
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dark .quiz-sector-tag { color: #38bdf8; }
+
+.score-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.1);
+  font-weight: 600;
 }
 
 .arch-component-btn.selected {
@@ -147,10 +304,7 @@ html {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Loop explorer output panel fade-in */
-.animate-fade {
-  animation: fadeIn 0.35s ease;
-}
+.animate-fade { animation: fadeIn 0.35s ease; }
 
 @keyframes fadeIn {
   from { opacity: 0; }
@@ -170,4 +324,14 @@ html {
 .dark .output-panel {
   background: #0f172a;
   border-color: #334155;
+}
+
+.typing-cursor::after {
+  content: '▋';
+  animation: blink 0.8s step-end infinite;
+  color: #0ea5e9;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }

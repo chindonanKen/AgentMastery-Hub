@@ -21,6 +21,16 @@ python app.py
 
 Open **http://127.0.0.1:5000** in your browser.
 
+## Interactive features
+
+| Section | What to try |
+|---------|-------------|
+| **Reflection Demo** | Enter a task → watch Marco/Nina/Dex *think*, self-critique (with humor), and improve over 3 loops |
+| **Loop Explorer** | Use **Guided Mode** for step-by-step Perceive→Improve, or add a custom scenario |
+| **Knowledge Checks** | 8 instant-feedback quizzes with sector tags (hostel, e-commerce, SaaS) |
+
+**Agent personalities:** Marco 🏝️ (Outpost-style hostels), Nina 🛒 (e-commerce support), Dex 💻 (SaaS onboarding).
+
 ## Project Structure
 
 ```
