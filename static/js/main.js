@@ -56,3 +56,44 @@ async function animateThinking(container, lines, delayMs = 400) {
 function delay(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
+
+/** Render short-term + long-term memory panel HTML snippet. */
+function renderMemoryHtml(memory) {
+  if (!memory) return '';
+  const stm = memory.short_term || {};
+  const stmLines = Object.entries(stm).map(([k, v]) =>
+    `<div class="memory-line"><span class="memory-key">${escapeHtml(k)}:</span> ${escapeHtml(String(v))}</div>`
+  ).join('');
+  const ltmReads = (memory.long_term_reads || []).map((r) =>
+    `<div class="memory-line memory-read">📖 ${escapeHtml(r)}</div>`
+  ).join('');
+  const ltmWrites = (memory.long_term_writes || []).map((w) =>
+    `<div class="memory-line memory-write">💾 ${escapeHtml(w)}</div>`
+  ).join('');
+  return { stm: stmLines, ltm: ltmReads + ltmWrites, reuse: memory.reuse_note };
+}
+
+/** Render tool call cards. */
+function renderToolCallsHtml(toolCalls) {
+  if (!toolCalls?.length) return '';
+  return `
+    <div class="tool-calls-panel mt-3">
+      <p class="text-xs font-semibold text-slate-500 mb-2">🔧 Tool calls</p>
+      ${toolCalls.map((t) => `
+        <div class="tool-call-card">
+          <div class="flex justify-between items-center">
+            <span class="font-medium text-sm">${escapeHtml(t.label)}</span>
+            <span class="tool-status tool-status-${t.status || 'success'}">${escapeHtml(t.status || 'ok')}</span>
+          </div>
+          <code class="text-xs text-slate-500 block mt-1">${escapeHtml(t.call)}</code>
+          <p class="text-xs mt-1 text-green-600 dark:text-green-400">→ ${escapeHtml(t.result)}</p>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+/** Agent Sensei coaching box. */
+function renderSenseiHtml(text) {
+  if (!text) return '';
+  return `<div class="sensei-box mt-3">${escapeHtml(text)}</div>`;
+}

@@ -1,35 +1,16 @@
 """
-Reflection & Self-Improvement Demo engine.
-
-Simulates draft → critique → improve loops with visible agent thinking,
-humorous personality, and decreasing prompt dependency.
+Reflection & Self-Improvement Demo — with visible short-term + long-term memory.
 """
 
 from __future__ import annotations
 
-# Sector agents — each has a distinct voice for learning + fun
+from modules.memory_tools import get_tool_calls
+from modules.sensei import sensei_for
+
 AGENT_PERSONAS = {
-    "hospitality": {
-        "name": "Marco",
-        "emoji": "🏝️",
-        "title": "Outpost Ops Agent",
-        "voice": "Warm island host who hates copy-paste replies",
-        "opener": "Another guest message! Time to pretend I'm not running on 3 hours of sleep.",
-    },
-    "ecommerce": {
-        "name": "Nina",
-        "emoji": "🛒",
-        "title": "NordicGear Support Agent",
-        "voice": "Empathetic fixer who has seen one too many damaged jackets",
-        "opener": "Support ticket inbound. Deep breath. We don't say 'per our policy' unless we have to.",
-    },
-    "online": {
-        "name": "Dex",
-        "emoji": "💻",
-        "title": "SaaS Onboarding Agent",
-        "voice": "Patient nerd who celebrates every user past Step 3",
-        "opener": "Signup funnel alert. Someone's stuck again. Classic. Let's rescue them.",
-    },
+    "hospitality": {"name": "Marco", "emoji": "🏝️", "title": "Outpost Ops Agent"},
+    "ecommerce": {"name": "Nina", "emoji": "🛒", "title": "NordicGear Support Agent"},
+    "online": {"name": "Dex", "emoji": "💻", "title": "SaaS Onboarding Agent"},
 }
 
 SECTOR_HINTS = {
@@ -52,55 +33,124 @@ SECTOR_HINTS = {
 
 
 def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
-    """Run interactive reflection simulation with thinking traces and personality."""
+    """Run reflection simulation with memory reads/writes and Sensei coaching."""
     persona = AGENT_PERSONAS.get(sector, AGENT_PERSONAS["hospitality"])
     hints = SECTOR_HINTS.get(sector, SECTOR_HINTS["hospitality"])
     memory_label = hints["memory_label"]
     task_short = task[:80] + ("..." if len(task) > 80 else "")
 
-    draft = _generate_initial_draft(task, sector, persona)
+    # Long-term memory accumulates across phases (UI shows growth)
+    ltm_store: list[str] = [f"{memory_label}: (empty — no playbook for this pattern yet)"]
+    memory_timeline: list[dict] = []
+
+    draft = _generate_initial_draft(task, persona)
+    draft_memory = {
+        "short_term": {
+            "task": task_short,
+            "sector": sector,
+            "draft_attempt": 1,
+            "notes": "Full task context held for this session only",
+        },
+        "long_term_reads": list(ltm_store),
+        "long_term_writes": [],
+        "prompt_tokens_required": 1200,
+    }
+    memory_timeline.append({"phase": "draft", "memory": draft_memory})
+
     phases = [
         {
             "phase": "draft",
-            "label": "First draft — template mode activated",
+            "label": "First draft — no playbook, no tools",
             "thinking": [
-                f"📥 Task received: \"{task_short}\"",
-                f"🔍 Checking {hints['entity']} playbook... found: GENERIC_RESPONSE_v1",
-                f"💭 {persona['name']}: \"I'll just use the safe template. What could go wrong?\"",
-                "⚡ Generating reply... (zero tools called, maximum corporate vibes)",
+                f"📥 STM write: task = \"{task_short}\"",
+                f"📚 LTM read: {ltm_store[0]}",
+                f"🔧 Tools called: none (template mode engaged)",
+                f"💭 {persona['name']}: \"I'll just use the safe template.\"",
             ],
+            "memory": draft_memory,
+            "tool_calls": [],
             "output": draft,
             "prompt_dependency": 95,
             "agent_quip": "That reply could've been written by a polite refrigerator. 🧊",
+            "sensei": sensei_for("reflection_draft", 0),
         }
     ]
 
     reflection_rounds = _build_reflection_rounds(task, hints, persona)
     outputs = _build_improved_outputs(task, sector, hints)
+    tool_sets = _reflection_tools(sector)
 
-    for i, (critique, output) in enumerate(zip(reflection_rounds, outputs)):
+    for i, (critique, output, tools) in enumerate(zip(reflection_rounds, outputs, tool_sets)):
+        # After iteration 2, LTM has playbook — show reuse
+        if i == 1:
+            ltm_store.append(f"{memory_label}: extension_request_draft (encoding...)")
+        if i == 2:
+            ltm_store = [
+                f"{memory_label}: extension_request_v3 ✓",
+                "playbook: perceive→pms_lookup→hold→upsell→reply",
+                "auto_apply: true · prompt_tokens: ~25%",
+            ]
+
+        ltm_reads = list(ltm_store)
+        ltm_writes: list[str] = []
+        if i == 2:
+            ltm_writes = [
+                f"ENCODED → {memory_label}/extension_request_v3",
+                "trigger: extension OR booking inquiry",
+                "tools: pms_lookup, pricing_engine, whatsapp_send",
+            ]
+
+        mem = {
+            "short_term": {
+                "critique_focus": critique["focus"],
+                "revision_notes": critique["changes"][:2],
+                "session_task": task_short,
+            },
+            "long_term_reads": ltm_reads,
+            "long_term_writes": ltm_writes,
+            "prompt_tokens_required": [800, 450, 180][i],
+            "reuse_note": (
+                f"LTM hit: {memory_label} playbook loaded — skipped 75% of system prompt"
+                if i >= 1 else None
+            ),
+        }
+        memory_timeline.append({"phase": f"reflection_{i+1}", "memory": mem})
+
+        sensei_key = "reflection_encode" if i == 2 else ("reflection_reuse" if i >= 1 else "reflection_iterate")
+
         phases.append(
             {
                 "phase": "reflection",
                 "iteration": i + 1,
                 "label": critique["focus"],
                 "thinking": critique["thinking"],
+                "memory": mem,
+                "tool_calls": tools,
                 "critique": critique["text"],
-                "critique_tone": critique["tone"],
                 "focus": critique["focus"],
                 "improved_output": output,
                 "changes": critique["changes"],
                 "prompt_dependency": [70, 45, 25][i],
                 "agent_quip": critique["quip"],
+                "sensei": sensei_for(sensei_key, i),
             }
         )
+
+    replay = {
+        "scenario": f"Same task again: \"{task_short}\"",
+        "long_term_hit": f"{memory_label}: extension_request_v3",
+        "prompt_before": "95%",
+        "prompt_after": "25%",
+        "message": "Playbook auto-loads. Agent skips re-explaining policies. That's memory ROI.",
+    }
 
     return {
         "task": task,
         "sector": sector,
         "agent": persona,
         "phases": phases,
-        # Back-compat fields for any legacy consumers
+        "memory_timeline": memory_timeline,
+        "memory_replay": replay,
         "initial_output": draft,
         "initial_prompt_dependency": 95,
         "iterations": [
@@ -113,6 +163,9 @@ def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
                 "prompt_tokens_needed": p["prompt_dependency"],
                 "thinking": p["thinking"],
                 "agent_quip": p["agent_quip"],
+                "memory": p["memory"],
+                "tool_calls": p.get("tool_calls", []),
+                "sensei": p.get("sensei", ""),
             }
             for p in phases
             if p["phase"] == "reflection"
@@ -121,131 +174,98 @@ def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
         "final_prompt_dependency": 25,
         "memory_label": memory_label,
         "lesson": (
-            f"{persona['name']} encoded the pattern into '{memory_label}'. "
-            "Next similar task: ~75% less prompting. That's compound learning — "
-            "the agent gets sharper, not just the prompt longer."
+            f"Short-term memory held '{task_short}' during the session. "
+            f"Reflections were encoded into '{memory_label}' (long-term). "
+            "Next similar task: playbook loads automatically — ~75% less prompting."
         ),
         "closing_quip": (
-            f"{persona['emoji']} {persona['name']}: \"From template goblin to playbook pro in 3 loops. "
-            "Your clients will pay for *this* — not another FAQ bot.\""
+            f"{persona['emoji']} {persona['name']}: \"STM for the moment. LTM for the compound interest.\""
         ),
     }
 
 
-def _generate_initial_draft(task: str, sector: str, persona: dict) -> str:
-    """Intentionally bland first draft — room for reflection to shine."""
+def _reflection_tools(sector: str) -> list[list[dict]]:
+    """Tool calls introduced as agent improves each iteration."""
+    calls = get_tool_calls(sector, "act")
+    plan_calls = get_tool_calls(sector, "plan")
+    perceive_calls = get_tool_calls(sector, "perceive")
+    return [
+        plan_calls[:1] if plan_calls else [],
+        (perceive_calls[:1] + plan_calls[:1]) if plan_calls else [],
+        calls,
+    ]
+
+
+def _generate_initial_draft(task: str, persona: dict) -> str:
     return (
         f"Re: {task}\n\n"
         "Thank you for contacting us. We have received your message and "
         "will respond as soon as possible during business hours.\n\n"
-        f"— {persona['name']} (probably copy-pasted this)"
+        f"— {persona['name']} (no tools called · LTM empty)"
     )
 
 
 def _build_improved_outputs(task: str, sector: str, hints: dict) -> list[str]:
-    """Task-aware improved outputs per reflection round."""
     entity = hints["entity"]
     if sector == "hospitality":
         return [
-            f"Hi! Thanks for reaching out about: {task}\n\n"
-            f"I checked our PMS at {entity} — we have availability. "
-            "Beach-view bunk from ₱1,200/night. Want me to hold it for 2 hours?",
-            f"Hey! Hope El Nido's treating you well 🌴\n\n"
-            f"Re: {task}\n"
-            "Beach bunk available + returning-guest kayak bundle at 15% off. "
-            "I'll hold the bunk 2h — just reply YES.\n\n"
-            "— Marco (actually read your message this time)",
-            f"[playbook: hostel_ops_memory → auto_v3]\n"
-            f"🌴 {task} — handled.\n"
-            "Bunk held 2h · kayak bundle applied · loyalty tier checked.\n"
-            "Reply YES. (Marco is now on autopilot for this pattern.)",
+            f"Hi! Re: {task}\n\n[pms_lookup ✓] Beach bunk available ₱1,200/night. Hold 2h?",
+            f"Hey! El Nido vibes 🌴 Re: {task}\n[CRM ✓] Returning guest · kayak bundle 15% off. Hold 2h?",
+            f"[LTM: hostel_ops_memory → auto_v3]\n🌴 {task}\nBunk held · bundle applied · reply YES.",
         ]
     if sector == "ecommerce":
         return [
-            f"Hi — really sorry about: {task}\n\n"
-            "I've pulled your order. Replacement shipping today, or full refund — your call.",
-            f"Hi — that's frustrating, and I'm sorry.\n\n"
-            f"Re: {task}\n"
-            "Replacement authorized (no return needed). Ships today, 48h delivery. "
-            "10% credit added for the hassle.\n\n"
-            "— Nina (damage-claim mode: ON)",
-            f"[playbook: support_playbook_memory → damage_v3]\n"
-            f"✓ {task}\n"
-            "Replace shipped · credit applied · case closed.\n"
-            "(Nina's seen this 400 times. Playbook handled it in 2 seconds.)",
+            f"Sorry about: {task}\n[order_db ✓] Replacement or refund — your call.",
+            f"Re: {task}\n[inventory_api ✓] Replace ships today. 10% credit added.",
+            f"[LTM: support_playbook_memory → damage_v3]\n✓ {task} — replaced · credited · closed.",
         ]
     return [
-        f"Hey! Saw you might need help with: {task}\n\n"
-        "Check spam for the invite, or I can resend + send a 90-sec walkthrough link.",
-        f"Hey — totally normal to get stuck here.\n\n"
-        f"Re: {task}\n"
-        "90-sec video for your exact screen + invite resend ready. Reply RESEND?\n\n"
-        "— Dex (Step 3 whisperer)",
-        f"[playbook: growth_ops_memory → stuck_step3]\n"
-        f"⚡ {task}\n"
-        "Video link sent · invite queued · churn risk: lowered.\n"
-        "(Dex celebrates internally. No one can see.)",
+        f"Re: {task}\n[help_kb ✓] Check spam or I resend invite + 90-sec video.",
+        f"Re: {task}\n[analytics ✓] Step 3 walkthrough sent. Reply RESEND?",
+        f"[LTM: growth_ops_memory → stuck_step3]\n⚡ {task} — video + invite queued.",
     ]
 
 
 def _build_reflection_rounds(task: str, hints: dict, persona: dict) -> list[dict]:
-    """Three reflection rounds with thinking traces and humorous critique."""
     name = persona["name"]
     policies = ", ".join(hints["policies"])
+    ml = hints["memory_label"]
 
     return [
         {
-            "focus": "Specificity & context",
-            "tone": "self-roast",
+            "focus": "Specificity + tools",
             "thinking": [
-                f"🪞 Reflecting on draft... Confidence level: 'sent an email to HR by accident'",
-                f"📋 Task was: \"{task[:60]}...\" — my reply mentioned none of it",
-                f"🎯 {name}: \"I gave them corporate fog. They needed dates, prices, next steps.\"",
-                "📝 Revision plan: add specifics, check systems, offer a concrete action",
+                "🪞 STM: storing critique notes for this session",
+                f"📚 LTM read: {ml} → (miss — no playbook match)",
+                "🔧 Plan: call PMS/booking tool before replying",
+                f"🎯 {name}: \"Corporate fog → concrete facts from tools\"",
             ],
-            "text": (
-                f"Okay {name}, that draft was so generic it could apply to a lost umbrella "
-                f"or a hostel booking. For '{task[:50]}...' — where are the dates, "
-                "the availability check, the actual HELP?"
-            ),
-            "changes": ["Added concrete next step", "Referenced actual task", "Checked systems (pretended to)"],
-            "quip": "Reflection saved us from 'Thank you for contacting us' purgatory.",
+            "text": f"Draft ignored '{task[:50]}...'. Call the booking/order tool. Add real data.",
+            "changes": ["STM: critique logged", "Tool: PMS/order lookup added", "Specific offer in reply"],
+            "quip": "First tool call! Agent hands unlocked. 🔧",
         },
         {
-            "focus": "Policy & tone",
-            "tone": "coach mode",
+            "focus": "Policy, tone + LTM draft",
             "thinking": [
-                f"📜 Policy check: {policies}",
-                f"🎭 Brand voice for {hints['entity']}: human, not helpdesk robot",
-                f"💡 {name}: \"Add warmth + upsell only if it fits — not 'BUY NOW' energy\"",
-                "✨ Applying sector tone and proactive offer",
+                f"📜 LTM read: policies for {hints['entity']}",
+                f"📝 STM → LTM draft: encoding pattern (not final yet)",
+                f"🎭 Policies: {policies}",
+                "✨ Tone pass + proactive offer",
             ],
-            "text": (
-                f"Better! Now apply {hints['entity']} voice. Policies: {policies}. "
-                "Sound like a human who wants to help, not a terms-of-service PDF."
-            ),
-            "changes": ["Brand-appropriate tone", "Policy-compliant offer", "Proactive but not pushy"],
-            "quip": "Tone: upgraded from 'corporate' to 'human who might actually work here.'",
+            "text": f"Apply {hints['entity']} voice. Draft playbook entry in {ml}.",
+            "changes": ["LTM draft saved", "Brand tone applied", "CRM/history referenced"],
+            "quip": "LTM draft saved. Next similar task will recognize this pattern.",
         },
         {
-            "focus": "Memory encoding",
-            "tone": "architect brain",
+            "focus": "Encode to long-term memory",
             "thinking": [
-                "🧠 Extracting reusable pattern from this task type...",
-                f"💾 Target memory: {hints['memory_label']}",
-                f"📉 Prompt tokens: 95% → 25% (future {name} will thank past {name})",
-                "🔁 Encoding playbook for next similar request",
+                f"💾 LTM write: {ml}/pattern_v3",
+                "📉 Prompt: 95% → 25% for future matches",
+                "🔁 STM compressed — lesson now in LTM",
+                f"🎉 {name}: \"I won't forget this. Literally. It's in memory.\"",
             ],
-            "text": (
-                "This pattern will repeat. Encode it: trigger → tools → reply template → policies. "
-                "Future-you shouldn't need a novel each time. That's consulting gold: "
-                "agents that compound, not chatbots that forget."
-            ),
-            "changes": [
-                f"Stored in {hints['memory_label']}",
-                "Playbook auto-applies on similar tasks",
-                "Prompt dependency drops ~75%",
-            ],
-            "quip": "Memory updated. Next guest with the same question gets VIP speed.",
+            "text": "Encode trigger → tools → reply → policies. Future tasks auto-load this.",
+            "changes": [f"LTM: {ml} finalized", "Playbook auto-apply enabled", "Prompt dependency -75%"],
+            "quip": "Long-term memory updated. Prompt dependency just filed for retirement.",
         },
     ]

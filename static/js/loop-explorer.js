@@ -127,14 +127,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const extra = document.getElementById('loop-extra');
     let extraHtml = '';
-    if (data.tools_used?.length) {
-      extraHtml += `<p class="text-sm"><strong>Tools used:</strong> ${escapeHtml(data.tools_used.join(', '))}</p>`;
+
+    if (data.memory) {
+      const mem = renderMemoryHtml(data.memory);
+      extraHtml += `
+        <div class="memory-inline-panel mb-3">
+          <p class="text-xs font-semibold text-slate-500 mb-2">🧠 Memory this step</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            <div class="memory-box"><span class="font-medium">STM</span>${mem.stm}</div>
+            <div class="memory-box"><span class="font-medium">LTM</span>${mem.ltm}</div>
+          </div>
+        </div>`;
     }
+
+    extraHtml += renderToolCallsHtml(data.tool_calls);
+
     extraHtml += `<ul class="mt-3 space-y-2">${(data.insights || []).map((i) =>
       `<li class="text-sm flex gap-2"><span class="text-brand-500">💡</span>${escapeHtml(i)}</li>`
     ).join('')}</ul>`;
+
+    extraHtml += renderSenseiHtml(data.sensei);
+
     if (data.memory_update) {
-      extraHtml += `<div class="mt-3 p-3 bg-green-500/10 rounded-lg text-sm border-l-4 border-green-500"><strong>Memory:</strong> ${escapeHtml(data.memory_update)}</div>`;
+      extraHtml += `<div class="mt-3 p-3 bg-green-500/10 rounded-lg text-sm border-l-4 border-green-500"><strong>LTM write:</strong> ${escapeHtml(data.memory_update)}</div>`;
     }
     if (!data.loop_complete) {
       extraHtml += `<p class="mt-4 text-sm text-brand-500">→ Next: <strong>${escapeHtml(data.next_step_label)}</strong></p>`;

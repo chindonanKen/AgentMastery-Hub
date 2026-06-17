@@ -25,8 +25,9 @@ Open **http://127.0.0.1:5000** in your browser.
 
 | Section | What to try |
 |---------|-------------|
-| **Reflection Demo** | Enter a task → watch Marco/Nina/Dex *think*, self-critique (with humor), and improve over 3 loops |
-| **Loop Explorer** | Use **Guided Mode** for step-by-step Perceive→Improve, or add a custom scenario |
+| **Reflection Demo** | Visible **STM/LTM** memory — reflections stored as playbooks, reused with less prompting |
+| **Loop Explorer** | **Tool calls** per step (PMS, CRM, inventory API) + memory reads/writes + Agent Sensei |
+| **Memory & Tools** | Reference cards for memory types and sector-specific tools |
 | **Knowledge Checks** | 8 instant-feedback quizzes with sector tags (hostel, e-commerce, SaaS) |
 
 **Agent personalities:** Marco 🏝️ (Outpost-style hostels), Nina 🛒 (e-commerce support), Dex 💻 (SaaS onboarding).
@@ -44,6 +45,8 @@ AgentMastery-Hub/
 ├── modules/               # Interactive demo engines
 │   ├── loop_simulator.py
 │   ├── reflection_engine.py
+│   ├── memory_tools.py
+│   ├── sensei.py
 │   └── quiz_engine.py
 ├── templates/             # HTML pages (Jinja2)
 ├── static/
@@ -53,7 +56,8 @@ AgentMastery-Hub/
     ├── business_examples.json
     ├── quiz_questions.json
     ├── reflection_scenarios.json
-    └── architecture_components.json
+    ├── architecture_components.json
+    └── memory_tools.json
 ```
 
 ## Sections
@@ -61,10 +65,11 @@ AgentMastery-Hub/
 | Page | Route | Description |
 |------|-------|-------------|
 | Home | `/` | Agent vs chatbot basics with visuals |
-| Loop Explorer | `/loop-explorer` | Clickable Perceive → Plan → Act → Reflect → Improve |
-| Reflection Demo | `/reflection-demo` | Live simulator with 3 critique iterations |
+| Loop Explorer | `/loop-explorer` | Tool calls + memory per step, Guided Mode |
+| Reflection Demo | `/reflection-demo` | STM/LTM simulation, playbook encoding |
 | Business Examples | `/business-examples` | Hostel, e-commerce, online biz workflows |
 | Architecture | `/architecture` | Memory, tools, multi-agent, resilience |
+| Memory & Tools | `/memory-tools` | Memory types + CRM/inventory API reference |
 | Knowledge Checks | `/knowledge-checks` | Interactive quizzes with feedback |
 | Future Modules | `/future-modules` | Placeholder roadmap |
 

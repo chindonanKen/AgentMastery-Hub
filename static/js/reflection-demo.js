@@ -1,5 +1,5 @@
 /**
- * Reflection Demo — step-by-step animated simulation with agent personality
+ * Reflection Demo — memory simulation + Sensei coaching
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const promptBar = document.getElementById('prompt-bar');
   const promptValue = document.getElementById('prompt-value');
   const agentBadge = document.getElementById('agent-badge');
+  const memoryPanel = document.getElementById('memory-panel');
+  const stmContent = document.getElementById('stm-content');
+  const ltmContent = document.getElementById('ltm-content');
+  const memoryReuseNote = document.getElementById('memory-reuse-note');
 
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -32,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     runBtn.textContent = 'Agent thinking...';
     output.innerHTML = '';
     promptMeter.classList.add('hidden');
+    memoryPanel.classList.add('hidden');
     agentBadge.classList.add('hidden');
 
     try {
@@ -39,11 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       agentBadge.classList.remove('hidden');
       agentBadge.innerHTML = `${data.agent.emoji} <span>${data.agent.name}</span> <span class="text-slate-500 font-normal">— ${data.agent.title}</span>`;
-
       promptMeter.classList.remove('hidden');
+      memoryPanel.classList.remove('hidden');
 
       for (const phase of data.phases) {
-        await renderPhase(phase, data);
+        updateMemoryPanel(phase.memory);
+        await renderPhase(phase);
         await delay(300);
       }
 
@@ -56,14 +62,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  async function renderPhase(phase, data) {
+  function updateMemoryPanel(memory) {
+    if (!memory) return;
+    const parsed = renderMemoryHtml(memory);
+    stmContent.innerHTML = parsed.stm || '<span class="text-slate-400">—</span>';
+    ltmContent.innerHTML = parsed.ltm || '<span class="text-slate-400">—</span>';
+    if (memory.reuse_note) {
+      memoryReuseNote.textContent = '♻️ ' + memory.reuse_note;
+      memoryReuseNote.classList.remove('hidden');
+    }
+  }
+
+  async function renderPhase(phase) {
     const card = document.createElement('div');
     card.className = 'card phase-card';
     output.appendChild(card);
 
     const isDraft = phase.phase === 'draft';
-    const borderClass = isDraft ? 'border-orange-300 dark:border-orange-700' : '';
-    card.classList.add(...borderClass.split(' ').filter(Boolean));
+    if (isDraft) card.classList.add('border-orange-300', 'dark:border-orange-700');
 
     const header = isDraft
       ? `Draft v0 — ${phase.label}`
@@ -83,15 +99,18 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="dynamic-content"></div>
     `;
 
-    const thinkingEl = card.querySelector('.thinking-container');
-    await animateThinking(thinkingEl, phase.thinking, 350);
+    await animateThinking(card.querySelector('.thinking-container'), phase.thinking, 350);
 
     const dynamic = card.querySelector('.dynamic-content');
+    const toolsHtml = renderToolCallsHtml(phase.tool_calls);
+    const senseiHtml = renderSenseiHtml(phase.sensei);
 
     if (isDraft) {
       dynamic.innerHTML = `
+        ${toolsHtml}
         <div class="output-panel mb-3">${escapeHtml(phase.output)}</div>
         <div class="agent-quip">${escapeHtml(phase.agent_quip)}</div>
+        ${senseiHtml}
       `;
     } else {
       dynamic.innerHTML = `
@@ -99,8 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <ul class="text-xs text-slate-500 mb-3 space-y-1">
           ${phase.changes.map((c) => `<li>✓ ${escapeHtml(c)}</li>`).join('')}
         </ul>
+        ${toolsHtml}
         <div class="output-panel mb-3">${escapeHtml(phase.improved_output)}</div>
         <div class="agent-quip">${escapeHtml(phase.agent_quip)}</div>
+        ${senseiHtml}
       `;
     }
 
@@ -109,13 +130,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function renderClosing(data) {
+    const replay = data.memory_replay || {};
     const card = document.createElement('div');
     card.className = 'card phase-card border-green-400 dark:border-green-700 bg-green-500/5';
     card.innerHTML = `
-      <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">✓ Loop complete</h3>
+      <h3 class="font-semibold text-green-700 dark:text-green-400 mb-2">✓ Memory encoded — replay preview</h3>
+      <div class="memory-replay-box mb-3 text-sm">
+        <p><strong>Next time:</strong> ${escapeHtml(replay.scenario || '')}</p>
+        <p class="mt-1">LTM auto-loads: <code class="text-xs">${escapeHtml(replay.long_term_hit || '')}</code></p>
+        <p class="mt-1">Prompt: ${escapeHtml(replay.prompt_before || '')} → <strong>${escapeHtml(replay.prompt_after || '')}</strong></p>
+        <p class="text-slate-500 text-xs mt-2">${escapeHtml(replay.message || '')}</p>
+      </div>
       <div class="output-panel mb-3">${escapeHtml(data.final_output)}</div>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">${escapeHtml(data.lesson)}</p>
       <div class="agent-quip">${escapeHtml(data.closing_quip)}</div>
+      ${renderSenseiHtml('🥋 Sensei: "STM cleared. LTM forever. That is the consulting pitch."')}
     `;
     output.appendChild(card);
     updatePromptMeter(data.final_prompt_dependency);

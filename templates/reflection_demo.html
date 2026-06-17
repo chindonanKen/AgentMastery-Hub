@@ -6,9 +6,9 @@
   <header class="mb-10">
     <h1 class="text-3xl font-bold mb-2">Reflection & Self-Improvement Demo</h1>
     <p class="text-slate-600 dark:text-slate-400 max-w-3xl">
-      Enter a real business task. Watch <strong>Marco</strong> (hostels), <strong>Nina</strong> (e-commerce),
-      or <strong>Dex</strong> (SaaS) draft, roast their own work, and improve — with visible thinking and
-      dropping prompt dependency.
+      Watch <strong>short-term</strong> (this task) and <strong>long-term</strong> (playbooks) memory in action.
+      Reflections get stored and reused — prompt dependency drops each loop.
+      <a href="{{ url_for('memory_tools') }}" class="text-brand-500 hover:underline">Memory & Tools guide →</a>
     </p>
   </header>
 
@@ -48,6 +48,22 @@
     <div class="lg:col-span-2">
       <!-- Agent badge (shown during run) -->
       <div id="agent-badge" class="agent-badge mb-4 hidden"></div>
+
+      <!-- Live memory panel -->
+      <div id="memory-panel" class="card mb-4 hidden">
+        <h3 class="text-sm font-semibold mb-3">🧠 Memory State</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="memory-stm">
+            <p class="font-medium text-slate-500 mb-1">Short-term (STM)</p>
+            <div id="stm-content" class="memory-box"></div>
+          </div>
+          <div class="memory-ltm">
+            <p class="font-medium text-slate-500 mb-1">Long-term (LTM)</p>
+            <div id="ltm-content" class="memory-box"></div>
+          </div>
+        </div>
+        <p id="memory-reuse-note" class="text-xs text-brand-500 mt-2 hidden"></p>
+      </div>
 
       <div id="prompt-meter" class="card mb-4 hidden">
         <div class="flex justify-between text-sm mb-2">

@@ -69,6 +69,12 @@ def register_routes(app: Flask) -> None:
             quiz=quiz,
         )
 
+    @app.route("/memory-tools")
+    def memory_tools():
+        """Memory types + business tools reference."""
+        ref = _load_json("memory_tools.json")
+        return render_template("memory_tools.html", active_page="memory", ref=ref)
+
     @app.route("/future-modules")
     def future_modules():
         """Placeholder page for upcoming learning modules."""

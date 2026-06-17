@@ -1,0 +1,73 @@
+{
+  "title": "Memory Types & Tools",
+  "subtitle": "How agents remember and act in real businesses",
+  "memory_types": [
+    {
+      "id": "short_term",
+      "name": "Short-Term Memory",
+      "icon": "⚡",
+      "analogy": "Sticky notes on the desk",
+      "description": "Current task context: this message, this guest, this session. Cleared or compressed after the task ends.",
+      "business_example": "Hostel: guest name, dates requested, channel (WhatsApp), mood. Gone after checkout."
+    },
+    {
+      "id": "long_term",
+      "name": "Long-Term / Procedural",
+      "icon": "📚",
+      "analogy": "The SOP binder that gets smarter",
+      "description": "Playbooks encoded from reflection loops. Reused automatically — less prompting each time.",
+      "business_example": "E-commerce: damage_claim → photo_verify → instant_replace. No 2-page prompt needed next time."
+    },
+    {
+      "id": "episodic",
+      "name": "Episodic Memory",
+      "icon": "📖",
+      "analogy": "Case files from past guests",
+      "description": "Specific past interactions recalled for personalization.",
+      "business_example": "Hostel CRM: 'Alex stayed in March, prefers quiet bunk, booked kayak twice.'"
+    },
+    {
+      "id": "semantic",
+      "name": "Semantic / Knowledge Base",
+      "icon": "🗄️",
+      "analogy": "Company wiki the agent can query",
+      "description": "Domain facts, policies, product info — retrieved via tools, not memorized verbatim.",
+      "business_example": "Online biz: pricing tiers, refund policy, onboarding FAQ — queried on demand."
+    }
+  ],
+  "tools_by_sector": [
+    {
+      "sector": "hospitality",
+      "icon": "🏝️",
+      "label": "Hostel & CRM Tools",
+      "tools": [
+        {"name": "pms_lookup", "label": "PMS / Booking Tool", "example": "check_availability(property='outpost-el-nido', nights=3)"},
+        {"name": "hostel_crm", "label": "Hostel CRM", "example": "get_guest_profile(whatsapp='+63...') → loyalty_tier: gold"},
+        {"name": "pricing_engine", "label": "Pricing Engine", "example": "quote_dates(dates, tier='returning_guest')"},
+        {"name": "kb_policies", "label": "Knowledge Base", "example": "query('late checkout policy El Nido')"}
+      ]
+    },
+    {
+      "sector": "ecommerce",
+      "icon": "🛒",
+      "label": "E-Commerce & Inventory Tools",
+      "tools": [
+        {"name": "order_db", "label": "Order Database", "example": "get_order(#4821) → status, SKU, photos"},
+        {"name": "inventory_api", "label": "Inventory API", "example": "check_stock(SKU='jacket-winter-L') → 12 units"},
+        {"name": "returns_portal", "label": "Returns Portal", "example": "create_replacement(order_id, expedited=true)"},
+        {"name": "kb_shipping", "label": "Knowledge Base", "example": "query('damage claim SLA Nordics')"}
+      ]
+    },
+    {
+      "sector": "online",
+      "icon": "💻",
+      "label": "SaaS & Growth Tools",
+      "tools": [
+        {"name": "analytics", "label": "Product Analytics", "example": "get_funnel_step(user_id, step=3, duration=8m)"},
+        {"name": "email_api", "label": "Email / Invite API", "example": "resend_workspace_invite(user@co.com)"},
+        {"name": "help_kb", "label": "Help Knowledge Base", "example": "search('workspace invite not received')"},
+        {"name": "billing_api", "label": "Billing API", "example": "get_subscription_status(account_id)"}
+      ]
+    }
+  ]
+}
