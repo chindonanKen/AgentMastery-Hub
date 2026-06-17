@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       renderOutput(data);
     } catch (err) {
-      output.innerHTML = `<p class="text-red-500 text-center">${err.message}</p>`;
+      output.innerHTML = `<p class="text-red-500 text-center">${escapeHtml(err.message)}</p>`;
     }
   }
 
@@ -77,27 +77,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderOutput(data) {
+    // Escape all API-sourced strings — keeps pattern consistent with reflection demo
     const tools = data.tools_used?.length
-      ? `<p class="text-sm mt-3"><strong>Tools:</strong> ${data.tools_used.join(', ')}</p>`
+      ? `<p class="text-sm mt-3"><strong>Tools:</strong> ${escapeHtml(data.tools_used.join(', '))}</p>`
       : '';
     const memory = data.memory_update
-      ? `<div class="mt-3 p-3 bg-green-500/10 rounded-lg text-sm border-l-4 border-green-500"><strong>Memory update:</strong> ${data.memory_update}</div>`
+      ? `<div class="mt-3 p-3 bg-green-500/10 rounded-lg text-sm border-l-4 border-green-500"><strong>Memory update:</strong> ${escapeHtml(data.memory_update)}</div>`
       : '';
 
     output.innerHTML = `
       <div class="animate-fade">
         <div class="flex items-center gap-2 mb-4">
           <span class="text-2xl">${stepIcon(data.step)}</span>
-          <h3 class="text-xl font-bold">${data.title}</h3>
-          <span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">${data.sector}</span>
+          <h3 class="text-xl font-bold">${escapeHtml(data.title)}</h3>
+          <span class="text-xs px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">${escapeHtml(data.sector)}</span>
         </div>
-        <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${data.narrative}</p>
+        <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(data.narrative)}</p>
         ${tools}
         <ul class="mt-4 space-y-2">
-          ${(data.insights || []).map((i) => `<li class="text-sm flex gap-2"><span class="text-brand-500">💡</span>${i}</li>`).join('')}
+          ${(data.insights || []).map((i) => `<li class="text-sm flex gap-2"><span class="text-brand-500">💡</span>${escapeHtml(i)}</li>`).join('')}
         </ul>
         ${memory}
-        ${data.next_step && !data.loop_complete ? `<p class="mt-4 text-sm text-slate-500">Next: <strong>${data.next_step}</strong></p>` : ''}
+        ${data.next_step && !data.loop_complete ? `<p class="mt-4 text-sm text-slate-500">Next: <strong>${escapeHtml(data.next_step)}</strong></p>` : ''}
         ${data.loop_complete ? '<p class="mt-4 text-green-600 dark:text-green-400 font-medium">✓ Loop complete — memory updated for next run.</p>' : ''}
       </div>`;
   }

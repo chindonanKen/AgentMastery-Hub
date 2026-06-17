@@ -83,6 +83,8 @@ def register_routes(app: Flask) -> None:
         step = payload.get("step", "perceive")
         context = payload.get("context", {})
         result = simulate_loop_step(step, context)
+        if "error" in result:
+            return jsonify(result), 400
         return jsonify(result)
 
     @app.route("/api/reflection/run", methods=["POST"])
@@ -105,4 +107,6 @@ def register_routes(app: Flask) -> None:
         if question_id is None or answer_index is None:
             return jsonify({"error": "question_id and answer_index required."}), 400
         result = check_answer(question_id, int(answer_index))
+        if "error" in result:
+            return jsonify(result), 404
         return jsonify(result)

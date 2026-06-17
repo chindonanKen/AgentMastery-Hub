@@ -15,6 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
+ * Escape text before inserting into innerHTML (prevents XSS from user/API content).
+ * Always use this when building HTML strings from dynamic data.
+ */
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text ?? '';
+  return div.innerHTML;
+}
+
+/**
  * Shared fetch helper for API calls
  */
 async function apiPost(url, body) {

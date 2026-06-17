@@ -37,7 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       renderResults(data);
     } catch (err) {
-      output.innerHTML = `<div class="card text-red-500">${err.message}</div>`;
+      // Escape error text — task input can flow back through API error messages
+      output.innerHTML = `<div class="card text-red-500">${escapeHtml(err.message)}</div>`;
     } finally {
       runBtn.disabled = false;
       runBtn.textContent = 'Run Reflection Loop';
@@ -61,12 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="card">
           <div class="flex justify-between items-center mb-2">
-            <h3 class="font-semibold">Reflection ${iter.iteration}: ${iter.focus}</h3>
+            <h3 class="font-semibold">Reflection ${iter.iteration}: ${escapeHtml(iter.focus)}</h3>
             <span class="text-xs px-2 py-1 rounded bg-brand-500/20 text-brand-600">${iter.prompt_tokens_needed}% prompt</span>
           </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 italic">"${iter.critique}"</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 italic">"${escapeHtml(iter.critique)}"</p>
           <ul class="text-xs text-slate-500 mb-3 space-y-1">
-            ${iter.changes.map((c) => `<li>✓ ${c}</li>`).join('')}
+            ${iter.changes.map((c) => `<li>✓ ${escapeHtml(c)}</li>`).join('')}
           </ul>
           <div class="output-panel">${escapeHtml(iter.improved_output)}</div>
         </div>`;
@@ -80,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-600">${data.final_prompt_dependency}% prompt</span>
         </div>
         <div class="output-panel">${escapeHtml(data.final_output)}</div>
-        <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">${data.lesson}</p>
+        <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">${escapeHtml(data.lesson)}</p>
       </div>`;
 
     output.innerHTML = html;
@@ -92,9 +93,4 @@ document.addEventListener('DOMContentLoaded', () => {
     promptValue.textContent = `${percent}%`;
   }
 
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
 });

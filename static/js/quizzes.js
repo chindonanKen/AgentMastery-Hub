@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateScore();
     } catch (err) {
       feedbackEl.classList.remove('hidden');
-      feedbackEl.textContent = err.message;
+      feedbackEl.textContent = err.message; // textContent is safe — no HTML parsing
     }
   });
 

@@ -147,6 +147,16 @@ html {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Loop explorer output panel fade-in */
+.animate-fade {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .output-panel {
   font-family: ui-monospace, monospace;
   font-size: 0.875rem;
