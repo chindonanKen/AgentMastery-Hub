@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Business Examples — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <header class="mb-10">
+    <h1 class="text-3xl font-bold mb-2">Business Examples</h1>
+    <p class="text-slate-600 dark:text-slate-400">
+      Real-world agent workflows for hospitality, e-commerce, and online businesses.
+      Data loaded from <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">/data/business_examples.json</code>.
+    </p>
+  </header>
+
+  {% for sector in examples.sectors %}
+  <div id="{{ sector.id }}" class="mb-16 scroll-mt-24">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-4xl">{{ sector.icon }}</span>
+      <div>
+        <h2 class="text-2xl font-bold">{{ sector.name }}</h2>
+        <p class="text-slate-500 dark:text-slate-400">{{ sector.tagline }}</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for workflow in sector.workflows %}
+      <div class="card flex flex-col">
+        <h3 class="font-semibold text-lg mb-2">{{ workflow.title }}</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">{{ workflow.description }}</p>
+
+        <div class="mb-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Agent actions</p>
+          <ul class="space-y-1">
+            {% for action in workflow.agent_actions %}
+            <li class="text-sm flex gap-2"><span class="text-brand-500">→</span>{{ action }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="p-3 bg-brand-500/5 dark:bg-brand-500/10 rounded-lg text-sm border-l-4 border-brand-500">
+          <span class="font-medium">Loop highlight:</span> {{ workflow.loop_highlight }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

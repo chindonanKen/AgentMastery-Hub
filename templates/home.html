@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Home — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <!-- Hero -->
+  <div class="text-center mb-16">
+    <h1 class="text-4xl sm:text-5xl font-bold mb-4">
+      Master <span class="text-brand-500">Agentic AI</span> for Real Business
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Interactive learning for hospitality hostels, e-commerce webshops, and online businesses —
+      not just chatbots, but systems that perceive, plan, act, and improve.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <a href="{{ url_for('loop_explorer') }}" class="btn-primary">Explore the Agent Loop →</a>
+      <a href="{{ url_for('reflection_demo') }}" class="btn-secondary">Try Reflection Demo</a>
+    </div>
+  </div>
+
+  <!-- Chatbot vs Agent comparison -->
+  <div class="mb-16">
+    <h2 class="text-2xl font-bold text-center mb-8">Agents vs Chatbots</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card border-red-200 dark:border-red-900/50">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">💬</span>
+          <h3 class="text-xl font-semibold">Traditional Chatbot</h3>
+        </div>
+        <ul class="space-y-3 text-slate-600 dark:text-slate-400">
+          <li class="flex gap-2"><span class="text-red-400">✗</span> Single-turn Q&A</li>
+          <li class="flex gap-2"><span class="text-red-400">✗</span> Text in → text out only</li>
+          <li class="flex gap-2"><span class="text-red-400">✗</span> No tool use or side-effects</li>
+          <li class="flex gap-2"><span class="text-red-400">✗</span> Static prompts, no learning loop</li>
+          <li class="flex gap-2"><span class="text-red-400">✗</span> Can't adapt plan mid-task</li>
+        </ul>
+        <div class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg text-sm font-mono">
+          User: "Extend my stay 2 nights"<br>
+          Bot: "Please contact reception during business hours."
+        </div>
+      </div>
+
+      <div class="card border-brand-500/30 ring-1 ring-brand-500/20">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">🤖</span>
+          <h3 class="text-xl font-semibold text-brand-600 dark:text-brand-400">Agentic AI</h3>
+        </div>
+        <ul class="space-y-3 text-slate-600 dark:text-slate-400">
+          <li class="flex gap-2"><span class="text-green-500">✓</span> Full loop: Perceive → Plan → Act → Reflect → Improve</li>
+          <li class="flex gap-2"><span class="text-green-500">✓</span> Uses tools (PMS, CRM, APIs)</li>
+          <li class="flex gap-2"><span class="text-green-500">✓</span> Real actions: bookings, refunds, emails</li>
+          <li class="flex gap-2"><span class="text-green-500">✓</span> Self-critique + memory updates</li>
+          <li class="flex gap-2"><span class="text-green-500">✓</span> Less prompt dependency over time</li>
+        </ul>
+        <div class="mt-6 p-4 bg-brand-500/5 dark:bg-brand-500/10 rounded-lg text-sm font-mono">
+          User: "Extend my stay 2 nights"<br>
+          Agent: <em>[checks PMS → holds bunk → offers kayak bundle → confirms]</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual loop preview -->
+  <div class="card mb-16">
+    <h2 class="text-2xl font-bold text-center mb-6">The Core Agent Loop</h2>
+    <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-sm sm:text-base">
+      {% for step, icon in [('Perceive','👁️'),('Plan','🗺️'),('Act','⚡'),('Reflect','🪞'),('Improve','📈')] %}
+      <div class="loop-step-preview flex flex-col items-center p-3 rounded-xl bg-slate-100 dark:bg-slate-800 min-w-[90px]">
+        <span class="text-2xl mb-1">{{ icon }}</span>
+        <span class="font-semibold">{{ step }}</span>
+      </div>
+      {% if not loop.last %}
+      <span class="text-brand-500 text-xl hidden sm:inline">→</span>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <p class="text-center text-slate-500 dark:text-slate-400 mt-6">
+      <a href="{{ url_for('loop_explorer') }}" class="text-brand-500 hover:underline">Click through each step interactively →</a>
+    </p>
+  </div>
+
+  <!-- Sector cards -->
+  <h2 class="text-2xl font-bold text-center mb-8">Built for High-Demand Sectors</h2>
+  <div class="grid sm:grid-cols-3 gap-6">
+    <a href="{{ url_for('business_examples') }}#hospitality" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group">
+      <span class="text-4xl mb-3 block">🏝️</span>
+      <h3 class="font-semibold text-lg group-hover:text-brand-500">Hospitality</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Hostel ops, bookings, guest experience — think Outpost Philippines.</p>
+    </a>
+    <a href="{{ url_for('business_examples') }}#ecommerce" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group">
+      <span class="text-4xl mb-3 block">🛒</span>
+      <h3 class="font-semibold text-lg group-hover:text-brand-500">E-Commerce</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Support tickets, inventory, returns, and growth automation.</p>
+    </a>
+    <a href="{{ url_for('business_examples') }}#online" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group">
+      <span class="text-4xl mb-3 block">💻</span>
+      <h3 class="font-semibold text-lg group-hover:text-brand-500">Online Business</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">SaaS onboarding, content pipelines, subscription ops.</p>
+    </a>
+  </div>
+</section>
+{% endblock %}

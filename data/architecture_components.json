@@ -1,0 +1,66 @@
+{
+  "components": [
+    {
+      "id": "memory",
+      "name": "Memory Systems",
+      "icon": "🧠",
+      "summary": "Short-term context + long-term procedural and episodic memory",
+      "details": "Agents store lessons from reflection loops. Episodic memory recalls specific interactions; procedural memory encodes reusable playbooks (e.g. 'extension request → loyalty check'). This is how prompt dependency shrinks over time.",
+      "layers": ["Working memory (current task)", "Episodic (past interactions)", "Procedural (SOPs & playbooks)", "Semantic (domain knowledge)"]
+    },
+    {
+      "id": "tools",
+      "name": "Tools & Actions",
+      "icon": "🔧",
+      "summary": "APIs, databases, browsers — agents act on the world",
+      "details": "Unlike chatbots that only emit text, agents call tools: PMS systems, Stripe, email APIs, internal dashboards. Tool use is planned, executed, and verified in the loop.",
+      "layers": ["Tool registry", "Permission scopes", "Retry & error handling", "Audit log"]
+    },
+    {
+      "id": "planning",
+      "name": "Planning & Reasoning",
+      "icon": "🗺️",
+      "summary": "Decompose goals, choose strategies, adapt when blocked",
+      "details": "Planning separates agents from reactive bots. The agent explicitly decides sub-tasks, tool order, and success criteria before acting — and replans when tools fail or context changes.",
+      "layers": ["Goal decomposition", "Constraint checking", "Re-planning triggers", "Cost/risk tradeoffs"]
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection & Critique",
+      "icon": "🪞",
+      "summary": "Self-evaluation drives quality and learning",
+      "details": "After acting, agents critique output against policies and outcomes. Reflection feeds the Improve step — updating memory so the next run is faster and needs less hand-holding.",
+      "layers": ["Rubric-based critique", "Policy compliance check", "Outcome comparison", "Lesson extraction"]
+    },
+    {
+      "id": "multi_agent",
+      "name": "Multi-Agent Collaboration",
+      "icon": "🤝",
+      "summary": "Specialized agents hand off and coordinate",
+      "details": "Complex ops split across agents: a reservations agent passes to housekeeping; a support agent escalates to billing. Orchestration patterns include supervisor, peer handoff, and shared blackboard memory.",
+      "layers": ["Role specialization", "Handoff protocols", "Shared state", "Conflict resolution"]
+    },
+    {
+      "id": "resilience",
+      "name": "Local-First Resilience",
+      "icon": "🛡️",
+      "summary": "Run critical workflows when cloud or API is down",
+      "details": "Business-critical ops (hostel check-in, order fulfillment) benefit from local-first design: cached policies, offline-capable tool queues, and graceful degradation when external APIs fail.",
+      "layers": ["Cached playbooks", "Offline action queue", "Sync on reconnect", "Human-in-the-loop fallback"]
+    }
+  ],
+  "patterns": [
+    {
+      "name": "ReAct Loop",
+      "description": "Reason → Act → Observe in tight cycles for tool-heavy tasks"
+    },
+    {
+      "name": "Plan-and-Execute",
+      "description": "Full plan upfront, then execute with monitoring"
+    },
+    {
+      "name": "Reflection-Augmented",
+      "description": "Mandatory critique step before memory update"
+    }
+  ]
+}

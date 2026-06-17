@@ -1,0 +1,163 @@
+/**
+ * AgentMastery Hub — custom styles
+ * Plain CSS (Tailwind CDN handles utilities; these are component classes).
+ */
+
+html {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.dark .card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: #0284c7;
+  transition: background 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover {
+  background: #0369a1;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  transition: background 0.2s;
+}
+
+.dark .btn-secondary {
+  border-color: #475569;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+.dark .btn-secondary:hover {
+  background: #1e293b;
+}
+
+.input-field {
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.dark .input-field {
+  border-color: #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.input-field:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px #0ea5e9;
+}
+
+.loop-step-btn.active {
+  border-color: #0ea5e9 !important;
+  background: rgba(14, 165, 233, 0.1);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+  transform: scale(1.05);
+}
+
+.loop-step-btn.completed {
+  border-color: rgba(34, 197, 94, 0.5) !important;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.sector-btn.active-sector {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0ea5e9;
+  color: #0284c7;
+}
+
+.dark .sector-btn.active-sector {
+  color: #38bdf8;
+}
+
+.quiz-option.correct {
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+}
+
+.dark .quiz-option.correct {
+  color: #4ade80;
+}
+
+.quiz-option.incorrect {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+}
+
+.dark .quiz-option.incorrect {
+  color: #f87171;
+}
+
+.quiz-option.disabled {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.arch-component-btn.selected {
+  box-shadow: 0 0 0 2px #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+.loop-step-preview {
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+.loop-step-preview:nth-child(1) { animation-delay: 0.1s; }
+.loop-step-preview:nth-child(3) { animation-delay: 0.2s; }
+.loop-step-preview:nth-child(5) { animation-delay: 0.3s; }
+.loop-step-preview:nth-child(7) { animation-delay: 0.4s; }
+.loop-step-preview:nth-child(9) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.output-panel {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  background: #f1f5f9;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.dark .output-panel {
+  background: #0f172a;
+  border-color: #334155;
+}

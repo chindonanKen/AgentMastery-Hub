@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Reflection Demo — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+  <header class="mb-10">
+    <h1 class="text-3xl font-bold mb-2">Reflection & Self-Improvement Demo</h1>
+    <p class="text-slate-600 dark:text-slate-400 max-w-3xl">
+      Enter a business task and watch the agent draft an initial response, then improve it through
+      2–3 reflection iterations. Notice how <strong>prompt dependency drops</strong> as memory grows.
+    </p>
+  </header>
+
+  <div class="grid lg:grid-cols-3 gap-8">
+    <!-- Input panel -->
+    <div class="lg:col-span-1 space-y-4">
+      <div class="card">
+        <h2 class="font-semibold mb-4">Your Task</h2>
+        <textarea id="task-input" rows="4" class="input-field w-full"
+                  placeholder="e.g. Handle hostel guest booking inquiry for 3 nights"></textarea>
+
+        <label class="block text-sm font-medium mt-4 mb-2">Sector</label>
+        <select id="sector-select" class="input-field w-full">
+          <option value="hospitality">🏝️ Hospitality</option>
+          <option value="ecommerce">🛒 E-Commerce</option>
+          <option value="online">💻 Online Business</option>
+        </select>
+
+        <button type="button" id="run-reflection" class="btn-primary w-full mt-4">Run Reflection Loop</button>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold text-sm mb-3">Quick presets</h3>
+        <div class="space-y-2">
+          {% for preset in scenarios.presets %}
+          <button type="button" class="preset-btn w-full text-left text-sm p-3 rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  data-task="{{ preset.task }}" data-sector="{{ preset.sector }}">
+            {{ preset.label }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Output panel -->
+    <div class="lg:col-span-2">
+      <div id="prompt-meter" class="card mb-4 hidden">
+        <div class="flex justify-between text-sm mb-2">
+          <span>Prompt dependency</span>
+          <span id="prompt-value">95%</span>
+        </div>
+        <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="prompt-bar" class="h-full bg-gradient-to-r from-orange-500 to-green-500 transition-all duration-700" style="width: 95%"></div>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Lower is better — memory replaces long instructions.</p>
+      </div>
+
+      <div id="reflection-output" class="space-y-4">
+        <div class="card text-center text-slate-500 dark:text-slate-400 py-12">
+          Run a task to see initial output and reflection iterations.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/reflection-demo.js') }}"></script>
+{% endblock %}

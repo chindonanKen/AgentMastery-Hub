@@ -1,0 +1,66 @@
+{
+  "title": "Agentic AI Knowledge Checks",
+  "description": "Test your understanding of agents vs chatbots, loops, and business applications.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the main difference between a chatbot and an agentic AI system?",
+      "options": [
+        "Chatbots use larger models",
+        "Agents perceive, plan, act, and reflect — often using tools with real side-effects",
+        "Agents only work in hospitality",
+        "Chatbots cannot answer questions"
+      ],
+      "correct_index": 1,
+      "explanation": "Agents run a full loop and take actions in the world (APIs, DBs, workflows). Chatbots typically generate text responses without autonomous tool use or reflection."
+    },
+    {
+      "id": "q2",
+      "question": "In the agent loop, what does the 'Reflect' step accomplish?",
+      "options": [
+        "Deletes all memory",
+        "Critiques the agent's own output against goals and policies",
+        "Sends a message to the user",
+        "Trains a new model from scratch"
+      ],
+      "correct_index": 1,
+      "explanation": "Reflection is structured self-critique — evaluating whether the action met success criteria before updating memory."
+    },
+    {
+      "id": "q3",
+      "question": "Why does 'Improve / Memory Update' reduce prompt dependency?",
+      "options": [
+        "It makes the model smaller",
+        "Stored procedures and lessons replace long instructions for similar future tasks",
+        "It disables tool use",
+        "It only works for e-commerce"
+      ],
+      "correct_index": 1,
+      "explanation": "When agents encode playbooks (e.g. extension_request → loyalty_check), they need fewer tokens of instruction next time."
+    },
+    {
+      "id": "q4",
+      "question": "Which scenario best fits multi-agent collaboration?",
+      "options": [
+        "A single FAQ bot",
+        "Reservations agent handing off room prep to an ops agent",
+        "Changing the website CSS color",
+        "Reading a static PDF"
+      ],
+      "correct_index": 1,
+      "explanation": "Multi-agent systems split specialized roles and coordinate handoffs — common in hostel ops and complex support flows."
+    },
+    {
+      "id": "q5",
+      "question": "What does 'local-first resilience' mean for a hostel in the Philippines?",
+      "options": [
+        "Never using the internet",
+        "Cached SOPs and queued actions so check-in works when APIs are slow or down",
+        "Only hiring local staff",
+        "Running everything on one laptop forever"
+      ],
+      "correct_index": 1,
+      "explanation": "Local-first design keeps critical workflows running with cached policies and offline queues, syncing when connectivity returns."
+    }
+  ]
+}

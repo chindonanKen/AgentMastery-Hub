@@ -1,0 +1,82 @@
+{
+  "sectors": [
+    {
+      "id": "hospitality",
+      "name": "Hospitality & Hostels",
+      "icon": "🏝️",
+      "tagline": "Outpost-style operations in high-touch, high-volume environments",
+      "workflows": [
+        {
+          "title": "Guest booking inquiry",
+          "description": "Multi-channel booking requests (WhatsApp, Instagram, walk-in) with dynamic pricing and upsells.",
+          "agent_actions": ["Check PMS availability", "Apply seasonal pricing", "Suggest dive/activity bundles", "Send payment link"],
+          "loop_highlight": "Reflect on conversion — did we offer the right package for backpacker vs digital nomad?"
+        },
+        {
+          "title": "Check-in / check-out automation",
+          "description": "Pre-arrival docs, room assignments, late checkout negotiation without front-desk bottleneck.",
+          "agent_actions": ["Verify ID docs", "Assign bunks by preference", "Coordinate housekeeping", "Process deposits"],
+          "loop_highlight": "Memory stores guest preferences (quiet bunk, bottom locker) for return visits."
+        },
+        {
+          "title": "Ops coordination",
+          "description": "Staff scheduling, supply orders, maintenance tickets across a multi-property hostel group.",
+          "agent_actions": ["Parse shift gaps", "Trigger supply reorder", "Escalate maintenance", "Update ops dashboard"],
+          "loop_highlight": "Multi-agent: reservations agent hands off to ops agent for room prep."
+        }
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-Commerce & Webshops",
+      "icon": "🛒",
+      "tagline": "Support, fulfillment, and growth at scale",
+      "workflows": [
+        {
+          "title": "Support ticket triage",
+          "description": "Damage claims, shipping delays, sizing issues — routed with empathy and policy compliance.",
+          "agent_actions": ["Classify issue type", "Pull order history", "Issue refund/replace", "Update CRM"],
+          "loop_highlight": "Reflect: was replacement faster than refund for this customer segment?"
+        },
+        {
+          "title": "Inventory-aware merchandising",
+          "description": "Adjust homepage banners and email campaigns based on stock levels and margin goals.",
+          "agent_actions": ["Sync inventory API", "Score SKU performance", "Draft campaign copy", "Schedule send"],
+          "loop_highlight": "Act across tools — not just write marketing text."
+        },
+        {
+          "title": "Returns & fraud detection",
+          "description": "Balance customer experience with loss prevention on high-value returns.",
+          "agent_actions": ["Analyze return patterns", "Flag anomalies", "Approve/deny with reasoning", "Log decision"],
+          "loop_highlight": "Improve: store fraud heuristics in procedural memory."
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "name": "Online Businesses & SaaS",
+      "icon": "💻",
+      "tagline": "Growth, onboarding, and retention for digital-first companies",
+      "workflows": [
+        {
+          "title": "Onboarding rescue",
+          "description": "Detect stuck users and intervene before churn with contextual help.",
+          "agent_actions": ["Read product analytics", "Identify friction step", "Send targeted nudge", "Book success call"],
+          "loop_highlight": "Perceive signals from behavior, not just support tickets."
+        },
+        {
+          "title": "Content & SEO pipeline",
+          "description": "Research keywords, draft articles, schedule publishing, track rankings.",
+          "agent_actions": ["Keyword research tool", "Draft outline", "Publish to CMS", "Monitor Search Console"],
+          "loop_highlight": "Full loop: plan content calendar → act → reflect on traffic data."
+        },
+        {
+          "title": "Billing & subscription ops",
+          "description": "Failed payments, plan upgrades, usage-based billing inquiries.",
+          "agent_actions": ["Query billing API", "Retry payment", "Propose plan change", "Update subscription"],
+          "loop_highlight": "Tools + memory reduce support load for repeat billing questions."
+        }
+      ]
+    }
+  ]
+}

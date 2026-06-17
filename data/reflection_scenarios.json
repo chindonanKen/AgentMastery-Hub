@@ -1,0 +1,29 @@
+{
+  "presets": [
+    {
+      "label": "Hostel guest booking (Outpost-style)",
+      "task": "Handle hostel guest booking inquiry for 3 nights in El Nido",
+      "sector": "hospitality"
+    },
+    {
+      "label": "E-commerce damage claim",
+      "task": "Process e-commerce support ticket for damaged winter jacket order #4821",
+      "sector": "ecommerce"
+    },
+    {
+      "label": "SaaS onboarding stuck user",
+      "task": "Help online business user stuck on workspace invite step during signup",
+      "sector": "online"
+    },
+    {
+      "label": "Late checkout negotiation",
+      "task": "Negotiate late checkout for hostel guest with afternoon flight",
+      "sector": "hospitality"
+    },
+    {
+      "label": "Cart abandonment recovery",
+      "task": "Recover abandoned cart for premium headphones with personalized offer",
+      "sector": "ecommerce"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Checks — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+  <header class="mb-10 text-center">
+    <h1 class="text-3xl font-bold mb-2">{{ quiz.title }}</h1>
+    <p class="text-slate-600 dark:text-slate-400">{{ quiz.description }}</p>
+    <p id="quiz-score" class="mt-4 text-sm font-medium hidden"></p>
+  </header>
+
+  <div id="quiz-container" class="space-y-6">
+    {% for q in quiz.questions %}
+    <div class="card quiz-question" data-question-id="{{ q.id }}">
+      <p class="font-medium mb-4"><span class="text-brand-500">Q{{ loop.index }}.</span> {{ q.question }}</p>
+      <div class="space-y-2">
+        {% for option in q.options %}
+        <button type="button"
+                class="quiz-option w-full text-left p-3 rounded-lg border border-slate-200 dark:border-slate-600 hover:border-brand-500 transition-colors text-sm"
+                data-index="{{ loop.index0 }}">
+          {{ option }}
+        </button>
+        {% endfor %}
+      </div>
+      <div class="quiz-feedback hidden mt-4 p-4 rounded-lg text-sm"></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-8">
+    <button type="button" id="reset-quiz" class="btn-secondary">Reset Quiz</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/quizzes.js') }}"></script>
+{% endblock %}
