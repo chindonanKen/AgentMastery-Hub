@@ -2,6 +2,70 @@
   "title": "Week 1 Summary",
   "subtitle": "Agent basics — what you've learned so far",
   "sensei_opener": "🥋 Sensei: Week 1 is the foundation. If you can explain agents vs chatbots to a hostel owner in 60 seconds, you're already ahead of most vendors.",
+  "key_takeaways": [
+    {
+      "id": "agents_vs_chatbots",
+      "text": "I can explain why agents perceive, plan, act, and improve — not just answer Q&A"
+    },
+    {
+      "id": "agent_loop",
+      "text": "I can map a client workflow to Perceive → Plan → Act → Reflect → Improve"
+    },
+    {
+      "id": "stm_ltm",
+      "text": "I understand STM (current task) vs LTM (reusable playbooks from reflection)"
+    },
+    {
+      "id": "tools",
+      "text": "I know agents need tools (PMS, CRM, APIs) to create real business side-effects"
+    },
+    {
+      "id": "reflection",
+      "text": "I see how reflection feeds memory and shrinks prompt dependency over time"
+    },
+    {
+      "id": "multi_agent",
+      "text": "I grasp basic multi-agent roles: Handler, Critic, and Memory Updater"
+    }
+  ],
+  "demo_links": [
+    {
+      "icon": "🔄",
+      "label": "Loop Explorer",
+      "path": "/loop-explorer",
+      "description": "Walk through each loop step with tools and memory"
+    },
+    {
+      "icon": "🪞",
+      "label": "Reflection Demo",
+      "path": "/reflection-demo",
+      "description": "Watch STM → LTM encoding across iterations"
+    },
+    {
+      "icon": "🧠",
+      "label": "Memory & Tools",
+      "path": "/memory-tools",
+      "description": "Reference cards for memory types and sector tools"
+    },
+    {
+      "icon": "👥",
+      "label": "Multi-Agent Teaser",
+      "path": "/multi-agent",
+      "description": "Handler + Critic + Memory Updater handoffs"
+    },
+    {
+      "icon": "🔍",
+      "label": "RAG Intro",
+      "path": "/rag",
+      "description": "Week 2 kickoff — retrieve business docs before replying"
+    },
+    {
+      "icon": "✅",
+      "label": "Knowledge Checks",
+      "path": "/knowledge-checks",
+      "description": "Quick quizzes to lock in Week 1 concepts"
+    }
+  ],
   "concepts": [
     {
       "icon": "🤖",
@@ -47,10 +111,10 @@
   ],
   "next_week": {
     "title": "Week 2 Preview",
-    "focus": "Deep-dive the agent loop — map real workflows step by step",
+    "focus": "RAG for business knowledge + deeper loop mapping — ground agents in your docs before they act",
     "links": [
-      {"label": "Loop Explorer", "path": "/loop-explorer"},
-      {"label": "Reflection Demo", "path": "/reflection-demo"}
+      {"label": "RAG Intro", "path": "/rag"},
+      {"label": "Loop Explorer", "path": "/loop-explorer"}
     ]
   }
 }

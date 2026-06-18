@@ -10,7 +10,7 @@
   </header>
 
   <!-- Agent roles -->
-  <div class="grid sm:grid-cols-2 gap-4 mb-8">
+  <div class="grid sm:grid-cols-3 gap-4 mb-8">
     {% for agent in data.agents %}
     <div class="card">
       <span class="text-3xl">{{ agent.emoji }}</span>
@@ -22,14 +22,17 @@
   </div>
 
   <!-- Handoff diagram -->
-  <div class="card mb-8 text-center">
-    <div class="flex flex-wrap justify-center items-center gap-2 text-sm font-medium">
+  <div class="card mb-8">
+    <p class="text-xs text-slate-500 text-center mb-3 uppercase tracking-wide">Collaboration flow</p>
+    <div class="flex flex-wrap justify-center items-center gap-2 text-sm font-medium text-center">
       <span class="agent-badge">📋 Handler</span>
       <span class="text-brand-500">→ draft →</span>
       <span class="agent-badge">🪞 Critic</span>
       <span class="text-brand-500">→ critique →</span>
       <span class="agent-badge">📋 Handler</span>
-      <span class="text-brand-500">→ send</span>
+      <span class="text-brand-500">→ send →</span>
+      <span class="agent-badge agent-badge-memory">💾 Memory Updater</span>
+      <span class="text-brand-500">→ LTM</span>
     </div>
   </div>
 
@@ -44,12 +47,12 @@
       </button>
       {% endfor %}
     </div>
-    <button type="button" id="run-multi-agent" class="btn-primary w-full mt-4">▶ Run Handler + Critic</button>
+    <button type="button" id="run-multi-agent" class="btn-primary w-full mt-4">▶ Run Handler + Critic + Memory Updater</button>
   </div>
 
   <div id="multi-agent-output" class="space-y-4">
     <div class="card text-center text-slate-500 py-10">
-      Pick a scenario to see Handler and Critic collaborate.
+      Pick a scenario to see three agents collaborate — quality out, lessons into memory.
     </div>
   </div>
 </section>

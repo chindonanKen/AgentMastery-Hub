@@ -14,8 +14,14 @@
     <a href="{{ url_for('multi_agent') }}" class="card border-brand-500/30 ring-1 ring-brand-500/20 hover:ring-brand-500/40 transition-all">
       <span class="text-4xl mb-3 block">👥</span>
       <h3 class="font-semibold text-lg">Multi-Agent Teaser</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Handler + Critic collaboration — live preview of handoffs</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Handler + Critic + Memory Updater — live handoff preview</p>
       <span class="inline-block mt-4 text-xs font-medium px-2 py-1 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Live teaser</span>
+    </a>
+    <a href="{{ url_for('rag_intro') }}" class="card border-emerald-500/30 ring-1 ring-emerald-500/20 hover:ring-emerald-500/40 transition-all">
+      <span class="text-4xl mb-3 block">🔍</span>
+      <h3 class="font-semibold text-lg">RAG Intro</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Retrieve business docs before agents generate answers</p>
+      <span class="inline-block mt-4 text-xs font-medium px-2 py-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Week 2 live</span>
     </a>
     {% for mod in [
       ('🧪', 'Tool-Use Playground', 'Sandbox for calling mock APIs (PMS, Stripe, email)'),

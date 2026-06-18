@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}RAG Intro — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+  <header class="mb-10 text-center">
+    <span class="text-sm font-medium text-brand-500 uppercase tracking-wide">Week 2</span>
+    <h1 class="text-3xl font-bold mt-2 mb-2">{{ data.title }}</h1>
+    <p class="text-slate-600 dark:text-slate-400">{{ data.subtitle }}</p>
+    <p class="text-sm text-slate-500 mt-2 max-w-2xl mx-auto">{{ data.description }}</p>
+    <p class="sensei-box mt-6 max-w-2xl mx-auto text-sm">{{ data.sensei_opener }}</p>
+  </header>
+
+  <!-- RAG flow -->
+  <h2 class="text-xl font-bold mb-4">How RAG works</h2>
+  <div class="card mb-10">
+    <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 text-sm">
+      {% for step in data.flow_steps %}
+      <div class="flex flex-col items-center p-3 rounded-xl bg-slate-100 dark:bg-slate-800 min-w-[100px] text-center">
+        <span class="text-2xl mb-1">{{ step.icon }}</span>
+        <span class="font-semibold">{{ step.step }}</span>
+        <span class="text-xs text-slate-500 mt-1 max-w-[120px]">{{ step.detail }}</span>
+      </div>
+      {% if not loop.last %}
+      <span class="text-brand-500 text-xl hidden sm:inline">→</span>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- RAG vs LTM -->
+  <div class="grid sm:grid-cols-2 gap-4 mb-10">
+    <div class="card">
+      <h3 class="font-semibold mb-3">🔍 {{ data.vs_memory.rag_title }}</h3>
+      <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2">
+        {% for point in data.vs_memory.rag_points %}
+        <li class="flex gap-2"><span class="text-brand-500">•</span>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="font-semibold mb-3">📚 {{ data.vs_memory.ltm_title }}</h3>
+      <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2">
+        {% for point in data.vs_memory.ltm_points %}
+        <li class="flex gap-2"><span class="text-violet-500">•</span>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Business sources -->
+  <h2 class="text-xl font-bold mb-4">What to index per sector</h2>
+  <div class="space-y-4 mb-10">
+    {% for src in data.business_sources %}
+    <div class="card">
+      <h3 class="font-semibold">{{ src.icon }} {{ src.sector }}</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-2">Example query: <em>"{{ src.example_query }}"</em></p>
+      <div class="flex flex-wrap gap-2">
+        {% for doc in src.sources %}
+        <span class="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">{{ doc }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Interactive demo -->
+  <div class="card mb-6">
+    <h2 class="font-semibold mb-4">Try RAG retrieval</h2>
+    <div class="space-y-3">
+      {% for scenario in data.scenarios %}
+      <button type="button" class="scenario-btn w-full text-left p-3 rounded-lg border border-slate-200 dark:border-slate-600 hover:border-brand-500 text-sm"
+              data-query="{{ scenario.query }}" data-sector="{{ scenario.sector }}">
+        {{ scenario.label }}
+      </button>
+      {% endfor %}
+    </div>
+    <button type="button" id="run-rag" class="btn-primary w-full mt-4">▶ Run Retrieve → Augment → Generate</button>
+  </div>
+
+  <div id="rag-output" class="space-y-4">
+    <div class="card text-center text-slate-500 py-10">
+      Pick a scenario to see RAG pull business docs before generating an answer.
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/rag-demo.js') }}"></script>
+{% endblock %}

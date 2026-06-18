@@ -13,6 +13,7 @@ from flask import Flask, jsonify, render_template, request
 from modules.loop_simulator import simulate_loop_step
 from modules.multi_agent_teaser import run_multi_agent_demo
 from modules.quiz_engine import check_answer, get_quiz
+from modules.rag_demo import run_rag_demo
 from modules.reflection_engine import run_reflection_demo
 
 
@@ -78,9 +79,15 @@ def register_routes(app: Flask) -> None:
 
     @app.route("/multi-agent")
     def multi_agent():
-        """Handler + Critic collaboration teaser."""
+        """Handler + Critic + Memory Updater collaboration teaser."""
         data = _load_json("multi_agent_teaser.json")
         return render_template("multi_agent.html", active_page="multi", data=data)
+
+    @app.route("/rag")
+    def rag_intro():
+        """RAG intro — retrieval-augmented generation for business knowledge."""
+        data = _load_json("rag_intro.json")
+        return render_template("rag_intro.html", active_page="rag", data=data)
 
     @app.route("/week1-summary")
     def week1_summary():
@@ -119,13 +126,23 @@ def register_routes(app: Flask) -> None:
 
     @app.route("/api/multi-agent/run", methods=["POST"])
     def api_multi_agent_run():
-        """Run Handler + Critic collaboration demo."""
+        """Run Handler + Critic + Memory Updater collaboration demo."""
         payload = request.get_json(silent=True) or {}
         task = payload.get("task", "").strip()
         sector = payload.get("sector", "hospitality")
         if not task:
             return jsonify({"error": "Task description is required."}), 400
         return jsonify(run_multi_agent_demo(task, sector))
+
+    @app.route("/api/rag/run", methods=["POST"])
+    def api_rag_run():
+        """Run RAG retrieve → augment → generate demo."""
+        payload = request.get_json(silent=True) or {}
+        query = payload.get("query", "").strip()
+        sector = payload.get("sector", "hospitality")
+        if not query:
+            return jsonify({"error": "Query is required."}), 400
+        return jsonify(run_rag_demo(query, sector))
 
     @app.route("/api/quiz/check", methods=["POST"])
     def api_quiz_check():

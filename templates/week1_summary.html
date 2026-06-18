@@ -10,6 +10,40 @@
     <p class="sensei-box mt-6 max-w-2xl mx-auto text-sm">{{ summary.sensei_opener }}</p>
   </header>
 
+  <!-- Key Takeaways checklist -->
+  <div class="card mb-10 border-brand-500/20">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-bold">Key Takeaways</h2>
+      <span id="takeaway-progress" class="text-xs font-medium text-brand-600 dark:text-brand-400">0 / {{ summary.key_takeaways|length }}</span>
+    </div>
+    <ul id="takeaway-checklist" class="takeaway-checklist space-y-3">
+      {% for item in summary.key_takeaways %}
+      <li>
+        <label class="takeaway-item">
+          <input type="checkbox" class="takeaway-checkbox" data-id="{{ item.id }}">
+          <span>{{ item.text }}</span>
+        </label>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="text-xs text-slate-500 mt-4">Check off concepts as you go — saved in your browser.</p>
+  </div>
+
+  <!-- Quick demo links -->
+  <h2 class="text-xl font-bold mb-4">Try the demos</h2>
+  <div class="grid sm:grid-cols-2 gap-3 mb-12">
+    {% for link in summary.demo_links %}
+    <a href="{{ link.path }}" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group flex gap-3 items-start">
+      <span class="text-2xl">{{ link.icon }}</span>
+      <div>
+        <h3 class="font-semibold group-hover:text-brand-500">{{ link.label }}</h3>
+        <p class="text-xs text-slate-500 mt-1">{{ link.description }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">Concepts covered</h2>
   <div class="grid sm:grid-cols-2 gap-4 mb-12">
     {% for c in summary.concepts %}
     <div class="card">
@@ -49,4 +83,8 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/week1-summary.js') }}"></script>
 {% endblock %}

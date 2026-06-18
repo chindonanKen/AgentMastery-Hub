@@ -187,6 +187,54 @@ html {
   font-weight: 600;
 }
 
+.agent-badge-memory {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.takeaway-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: #475569;
+}
+
+.dark .takeaway-item { color: #cbd5e1; }
+
+.takeaway-checkbox {
+  margin-top: 0.2rem;
+  accent-color: #0ea5e9;
+  flex-shrink: 0;
+}
+
+.takeaway-item:has(.takeaway-checkbox:checked) span {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.memory-write-box {
+  background: rgba(139, 92, 246, 0.06);
+  border-left: 3px solid #8b5cf6;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.dark .memory-write-box { background: rgba(139, 92, 246, 0.12); }
+
+.rag-chunk {
+  background: rgba(14, 165, 233, 0.05);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.dark .rag-chunk {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.2);
+}
+
 .critique-box {
   background: rgba(239, 68, 68, 0.06);
   border-left: 3px solid #ef4444;

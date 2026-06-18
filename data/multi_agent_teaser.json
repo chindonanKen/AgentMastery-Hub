@@ -1,21 +1,28 @@
 {
   "title": "Multi-Agent Teaser",
-  "subtitle": "Handler + Critic — simple collaboration preview",
-  "description": "Complex ops split roles: one agent handles the task, another critiques before the customer sees it. Full orchestration comes later — this is the idea.",
+  "subtitle": "Handler + Critic + Memory Updater — collaboration preview",
+  "description": "Real ops split roles: one agent executes, one critiques quality, one encodes lessons to long-term memory. Watch the handoffs before full orchestration in later weeks.",
   "agents": [
     {
       "id": "handler",
       "name": "Handler Agent",
       "emoji": "📋",
-      "role": "Executes the task — tools, drafts, actions",
+      "role": "Executes the task — tools, drafts, customer actions",
       "persona": "Marco-style doer at Outpost Hostel"
     },
     {
       "id": "critic",
       "name": "Critic Agent",
       "emoji": "🪞",
-      "role": "Reviews output — policy, tone, accuracy",
+      "role": "Reviews output — policy, tone, tool evidence",
       "persona": "Nina-style quality gate before send"
+    },
+    {
+      "id": "memory_updater",
+      "name": "Memory Updater Agent",
+      "emoji": "💾",
+      "role": "Encodes lessons to LTM — playbooks for next time",
+      "persona": "Dex-style archivist turning wins into reusable memory"
     }
   ],
   "scenarios": [
@@ -30,6 +37,12 @@
       "label": "E-commerce damage ticket",
       "sector": "ecommerce",
       "task": "Draft reply for damaged jacket order #4821"
+    },
+    {
+      "id": "saas_onboard",
+      "label": "SaaS onboarding rescue",
+      "sector": "online",
+      "task": "Draft reply for user stuck on onboarding step 3"
     }
   ]
 }

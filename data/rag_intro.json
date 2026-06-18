@@ -1,0 +1,66 @@
+{
+  "title": "RAG for Business Knowledge",
+  "subtitle": "Retrieval-Augmented Generation — Week 2 foundation",
+  "description": "RAG lets agents pull facts from your business docs (SOPs, FAQs, policies) before they reply. It's how hospitality, e-commerce, and SaaS teams ground agents in real knowledge — not model guesses.",
+  "sensei_opener": "🥋 Sensei: RAG is 'look it up before you yap.' Your hostel cancellation policy shouldn't live only in Marco's head — or in a 40-page prompt.",
+  "flow_steps": [
+    {"step": "Query", "icon": "❓", "detail": "Agent receives guest question or support ticket"},
+    {"step": "Retrieve", "icon": "🔍", "detail": "Search vector store / knowledge base for relevant chunks"},
+    {"step": "Augment", "icon": "📎", "detail": "Inject retrieved passages into the agent context"},
+    {"step": "Generate", "icon": "✨", "detail": "LLM answers using your docs — cite sources when possible"}
+  ],
+  "vs_memory": {
+    "rag_title": "RAG (retrieval)",
+    "rag_points": [
+      "Pulls from static docs: PDFs, Notion, help center, SOPs",
+      "Great for policies, product specs, rate cards",
+      "Updates when you re-index new documents"
+    ],
+    "ltm_title": "LTM (learned playbooks)",
+    "ltm_points": [
+      "Built from reflection loops and successful runs",
+      "Great for workflows: 'extension request → PMS → upsell'",
+      "Compounds over time — less prompting per similar task"
+    ]
+  },
+  "business_sources": [
+    {
+      "sector": "Hospitality",
+      "icon": "🏝️",
+      "sources": ["House rules PDF", "Activity pricing sheet", "Check-in SOP", "Local partner contacts"],
+      "example_query": "What's the late checkout policy for El Nido beach bunk?"
+    },
+    {
+      "sector": "E-Commerce",
+      "icon": "🛒",
+      "sources": ["Return policy wiki", "Size guide", "Warranty terms", "Shipping SLA doc"],
+      "example_query": "Can customer get instant replace for damaged jacket with photos?"
+    },
+    {
+      "sector": "Online Business",
+      "icon": "💻",
+      "sources": ["Onboarding playbook", "API docs", "Billing FAQ", "Feature changelog"],
+      "example_query": "What should user do if stuck on step 3 of onboarding?"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hostel_policy",
+      "label": "Hostel late checkout policy",
+      "sector": "hospitality",
+      "query": "Can I check out at 2pm instead of 11am?"
+    },
+    {
+      "id": "ecom_return",
+      "label": "E-commerce return window",
+      "sector": "ecommerce",
+      "query": "Is the 30-day return policy still valid for sale items?"
+    },
+    {
+      "id": "saas_billing",
+      "label": "SaaS billing FAQ",
+      "sector": "online",
+      "query": "How do I pause my subscription without losing data?"
+    }
+  ]
+}

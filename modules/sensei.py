@@ -56,10 +56,26 @@ SENSEI = {
         "🥋 Sensei: Critic agents are the quality gate. Cheaper than a bad customer reply.",
     ],
     "multi_final": [
-        "🥋 Sensei: Handoff complete. Two agents, one polished outcome. Clients love this diagram.",
+        "🥋 Sensei: Critic approved. Customer gets quality — Handler gets credit. Teamwork.",
+    ],
+    "multi_memory": [
+        "🥋 Sensei: Memory Updater is the unsung hero. Without LTM writes, you just re-prompt forever.",
+        "🥋 Sensei: Three agents, one outcome, one playbook. That's how ops scale without chaos.",
     ],
     "multi_closing": [
-        "🥋 Sensei: Multi-agent isn't always needed. But hostel + e-com ops? Often yes.",
+        "🥋 Sensei: Handler + Critic + Memory Updater — quality out, lessons in. Week 2 builds on this.",
+    ],
+    "rag_retrieve": [
+        "🥋 Sensei: Retrieval first. If the answer isn't in your docs, don't let the model improvise.",
+    ],
+    "rag_augment": [
+        "🥋 Sensei: Augment means cite your sources. Clients trust agents that show their homework.",
+    ],
+    "rag_generate": [
+        "🥋 Sensei: Grounded beats clever. A boring accurate reply beats a creative wrong one.",
+    ],
+    "rag_closing": [
+        "🥋 Sensei: RAG for static knowledge. LTM for learned workflows. Use both — they're teammates.",
     ],
 }
 
@@ -76,8 +92,12 @@ SENSEI_BONUS = {
         "🥋 Sensei whispers: 'The Improve step is where your SaaS moat actually lives.'",
     ],
     "multi": [
-        "🥋 Sensei whispers: 'Handler rushes. Critic saves. Marriage counseling for agents.'",
-        "🥋 Sensei whispers: 'Tomorrow's module: five agents. Today's lesson: two is enough.'",
+        "🥋 Sensei whispers: 'Handler rushes. Critic saves. Memory Updater remembers.'",
+        "🥋 Sensei whispers: 'Three agents today. Five tomorrow. Still cheaper than one bad reply.'",
+    ],
+    "rag": [
+        "🥋 Sensei whispers: 'Your cancellation policy is not training data. Index it.'",
+        "🥋 Sensei whispers: 'RAG + tools + memory = consulting stack. Sell the trio.'",
     ],
 }
 
