@@ -11,9 +11,14 @@
   </header>
 
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <a href="{{ url_for('multi_agent') }}" class="card border-brand-500/30 ring-1 ring-brand-500/20 hover:ring-brand-500/40 transition-all">
+      <span class="text-4xl mb-3 block">👥</span>
+      <h3 class="font-semibold text-lg">Multi-Agent Teaser</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Handler + Critic collaboration — live preview of handoffs</p>
+      <span class="inline-block mt-4 text-xs font-medium px-2 py-1 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Live teaser</span>
+    </a>
     {% for mod in [
       ('🧪', 'Tool-Use Playground', 'Sandbox for calling mock APIs (PMS, Stripe, email)'),
-      ('👥', 'Multi-Agent Orchestrator', 'Visualize handoffs between specialized agents'),
       ('📊', 'ROI Calculator', 'Estimate time saved vs human ops per sector'),
       ('🔐', 'Guardrails Lab', 'Test policy constraints and safety boundaries'),
       ('📝', 'Prompt → Playbook Converter', 'Turn long prompts into procedural memory'),

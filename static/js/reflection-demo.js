@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dynamic = card.querySelector('.dynamic-content');
     const toolsHtml = renderToolCallsHtml(phase.tool_calls);
-    const senseiHtml = renderSenseiHtml(phase.sensei);
+    const senseiHtml = renderSenseiBlock(phase.sensei, phase.sensei_bonus);
 
     if (isDraft) {
       dynamic.innerHTML = `
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="output-panel mb-3">${escapeHtml(data.final_output)}</div>
       <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">${escapeHtml(data.lesson)}</p>
       <div class="agent-quip">${escapeHtml(data.closing_quip)}</div>
-      ${renderSenseiHtml('🥋 Sensei: "STM cleared. LTM forever. That is the consulting pitch."')}
+      ${renderSenseiBlock(data.closing_sensei, data.closing_sensei_bonus)}
     `;
     output.appendChild(card);
     updatePromptMeter(data.final_prompt_dependency);

@@ -80,7 +80,7 @@
   </div>
 
   <!-- Memory & Tools highlight -->
-  <div class="card mb-16 border-brand-500/20 bg-brand-500/5">
+  <div class="card mb-8 border-brand-500/20 bg-brand-500/5">
     <div class="flex flex-col sm:flex-row items-start gap-4">
       <span class="text-4xl">🧠🔧</span>
       <div class="flex-1">
@@ -92,6 +92,26 @@
         <a href="{{ url_for('memory_tools') }}" class="btn-primary text-sm">Explore Memory & Tools →</a>
       </div>
     </div>
+  </div>
+
+  <!-- Week 1 + Multi-Agent -->
+  <div class="grid sm:grid-cols-2 gap-6 mb-16">
+    <a href="{{ url_for('week1_summary') }}" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group">
+      <span class="text-4xl mb-3 block">📋</span>
+      <h3 class="font-semibold text-lg group-hover:text-brand-500">Week 1 Summary</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+        Key concepts recap — agents vs chatbots, the loop, STM/LTM, tools, and reflection.
+      </p>
+      <span class="inline-block mt-4 text-xs font-medium px-2 py-1 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Start here</span>
+    </a>
+    <a href="{{ url_for('multi_agent') }}" class="card hover:ring-2 hover:ring-brand-500/30 transition-all group">
+      <span class="text-4xl mb-3 block">👥</span>
+      <h3 class="font-semibold text-lg group-hover:text-brand-500">Multi-Agent Teaser</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+        Handler Agent drafts, Critic Agent sharpens — a light preview of agent collaboration.
+      </p>
+      <span class="inline-block mt-4 text-xs font-medium px-2 py-1 rounded bg-violet-500/10 text-violet-600 dark:text-violet-400">New</span>
+    </a>
   </div>
 
   <!-- Sector cards -->

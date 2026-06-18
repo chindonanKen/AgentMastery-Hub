@@ -11,6 +11,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 
 from modules.loop_simulator import simulate_loop_step
+from modules.multi_agent_teaser import run_multi_agent_demo
 from modules.quiz_engine import check_answer, get_quiz
 from modules.reflection_engine import run_reflection_demo
 
@@ -75,6 +76,18 @@ def register_routes(app: Flask) -> None:
         ref = _load_json("memory_tools.json")
         return render_template("memory_tools.html", active_page="memory", ref=ref)
 
+    @app.route("/multi-agent")
+    def multi_agent():
+        """Handler + Critic collaboration teaser."""
+        data = _load_json("multi_agent_teaser.json")
+        return render_template("multi_agent.html", active_page="multi", data=data)
+
+    @app.route("/week1-summary")
+    def week1_summary():
+        """Week 1 key concepts recap."""
+        summary = _load_json("week1_summary.json")
+        return render_template("week1_summary.html", active_page="week1", summary=summary)
+
     @app.route("/future-modules")
     def future_modules():
         """Placeholder page for upcoming learning modules."""
@@ -103,6 +116,16 @@ def register_routes(app: Flask) -> None:
             return jsonify({"error": "Task description is required."}), 400
         result = run_reflection_demo(task, sector)
         return jsonify(result)
+
+    @app.route("/api/multi-agent/run", methods=["POST"])
+    def api_multi_agent_run():
+        """Run Handler + Critic collaboration demo."""
+        payload = request.get_json(silent=True) or {}
+        task = payload.get("task", "").strip()
+        sector = payload.get("sector", "hospitality")
+        if not task:
+            return jsonify({"error": "Task description is required."}), 400
+        return jsonify(run_multi_agent_demo(task, sector))
 
     @app.route("/api/quiz/check", methods=["POST"])
     def api_quiz_check():

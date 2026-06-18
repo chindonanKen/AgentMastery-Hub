@@ -41,13 +41,15 @@
         <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
           {% set nav_items = [
             ('home', 'Home', url_for('home')),
-            ('loop', 'Loop Explorer', url_for('loop_explorer')),
-            ('reflection', 'Reflection Demo', url_for('reflection_demo')),
-            ('business', 'Business Examples', url_for('business_examples')),
+            ('week1', 'Week 1', url_for('week1_summary')),
+            ('loop', 'Loop', url_for('loop_explorer')),
+            ('reflection', 'Reflection', url_for('reflection_demo')),
+            ('memory', 'Memory', url_for('memory_tools')),
+            ('multi', 'Multi-Agent', url_for('multi_agent')),
+            ('business', 'Examples', url_for('business_examples')),
             ('architecture', 'Architecture', url_for('architecture')),
-            ('memory', 'Memory & Tools', url_for('memory_tools')),
-            ('quiz', 'Knowledge Checks', url_for('knowledge_checks')),
-            ('future', 'Coming Soon', url_for('future_modules')),
+            ('quiz', 'Quiz', url_for('knowledge_checks')),
+            ('future', 'Soon', url_for('future_modules')),
           ] %}
           {% for id, label, href in nav_items %}
           <a href="{{ href }}"

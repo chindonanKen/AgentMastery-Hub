@@ -406,6 +406,22 @@ html {
   background: rgba(168, 85, 247, 0.12);
 }
 
+.sensei-bonus {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: #7c3aed;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(168, 85, 247, 0.06);
+  animation: fadeIn 0.5s ease;
+}
+
+.dark .sensei-bonus {
+  color: #c4b5fd;
+  background: rgba(168, 85, 247, 0.1);
+}
+
 .typing-cursor::after {
   content: '▋';
   animation: blink 0.8s step-end infinite;

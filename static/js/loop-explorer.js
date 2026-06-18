@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `<li class="text-sm flex gap-2"><span class="text-brand-500">💡</span>${escapeHtml(i)}</li>`
     ).join('')}</ul>`;
 
-    extraHtml += renderSenseiHtml(data.sensei);
+    extraHtml += renderSenseiBlock(data.sensei, data.sensei_bonus);
 
     if (data.memory_update) {
       extraHtml += `<div class="mt-3 p-3 bg-green-500/10 rounded-lg text-sm border-l-4 border-green-500"><strong>LTM write:</strong> ${escapeHtml(data.memory_update)}</div>`;

@@ -5,7 +5,7 @@ Agent Loop Explorer — step simulation with tool calls and memory reads.
 from __future__ import annotations
 
 from modules.memory_tools import get_tool_calls, memory_reads_for_step
-from modules.sensei import sensei_for
+from modules.sensei import sensei_bonus, sensei_for
 
 LOOP_STEPS = ["perceive", "plan", "act", "reflect", "improve"]
 
@@ -60,6 +60,7 @@ def simulate_loop_step(step: str, context: dict | None = None) -> dict:
         "narrative": step_data["narrative"],
         "agent_quip": step_data["quip"],
         "sensei": sensei_for(f"loop_{step}", idx),
+        "sensei_bonus": sensei_bonus("loop"),
         "insights": step_data["insights"],
         "tool_calls": step_data.get("tool_calls", []),
         "memory": memory,

@@ -5,7 +5,7 @@ Reflection & Self-Improvement Demo — with visible short-term + long-term memor
 from __future__ import annotations
 
 from modules.memory_tools import get_tool_calls
-from modules.sensei import sensei_for
+from modules.sensei import sensei_bonus, sensei_for
 
 AGENT_PERSONAS = {
     "hospitality": {"name": "Marco", "emoji": "🏝️", "title": "Outpost Ops Agent"},
@@ -73,6 +73,7 @@ def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
             "prompt_dependency": 95,
             "agent_quip": "That reply could've been written by a polite refrigerator. 🧊",
             "sensei": sensei_for("reflection_draft", 0),
+            "sensei_bonus": sensei_bonus("reflection"),
         }
     ]
 
@@ -133,6 +134,7 @@ def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
                 "prompt_dependency": [70, 45, 25][i],
                 "agent_quip": critique["quip"],
                 "sensei": sensei_for(sensei_key, i),
+                "sensei_bonus": sensei_bonus("reflection"),
             }
         )
 
@@ -181,6 +183,8 @@ def run_reflection_demo(task: str, sector: str = "hospitality") -> dict:
         "closing_quip": (
             f"{persona['emoji']} {persona['name']}: \"STM for the moment. LTM for the compound interest.\""
         ),
+        "closing_sensei": sensei_for("reflection_encode", 2),
+        "closing_sensei_bonus": sensei_bonus("reflection"),
     }
 
 

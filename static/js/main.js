@@ -97,3 +97,12 @@ function renderSenseiHtml(text) {
   if (!text) return '';
   return `<div class="sensei-box mt-3">${escapeHtml(text)}</div>`;
 }
+
+/** Main Sensei line + optional bonus whisper. */
+function renderSenseiBlock(sensei, senseiBonus) {
+  let html = renderSenseiHtml(sensei);
+  if (senseiBonus) {
+    html += `<div class="sensei-bonus">${escapeHtml(senseiBonus)}</div>`;
+  }
+  return html;
+}

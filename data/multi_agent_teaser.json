@@ -1,0 +1,35 @@
+{
+  "title": "Multi-Agent Teaser",
+  "subtitle": "Handler + Critic — simple collaboration preview",
+  "description": "Complex ops split roles: one agent handles the task, another critiques before the customer sees it. Full orchestration comes later — this is the idea.",
+  "agents": [
+    {
+      "id": "handler",
+      "name": "Handler Agent",
+      "emoji": "📋",
+      "role": "Executes the task — tools, drafts, actions",
+      "persona": "Marco-style doer at Outpost Hostel"
+    },
+    {
+      "id": "critic",
+      "name": "Critic Agent",
+      "emoji": "🪞",
+      "role": "Reviews output — policy, tone, accuracy",
+      "persona": "Nina-style quality gate before send"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hostel_booking",
+      "label": "Hostel booking reply (Outpost)",
+      "sector": "hospitality",
+      "task": "Draft reply to guest asking to extend 2 nights"
+    },
+    {
+      "id": "ecom_ticket",
+      "label": "E-commerce damage ticket",
+      "sector": "ecommerce",
+      "task": "Draft reply for damaged jacket order #4821"
+    }
+  ]
+}

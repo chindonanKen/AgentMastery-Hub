@@ -19,15 +19,17 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+Open **http://127.0.0.1:5001** in your browser (port 5000 is often taken by macOS AirPlay).
 
 ## Interactive features
 
 | Section | What to try |
 |---------|-------------|
-| **Reflection Demo** | Visible **STM/LTM** memory — reflections stored as playbooks, reused with less prompting |
+| **Reflection Demo** | Visible **STM/LTM** memory — reflections stored as playbooks, reused with less prompting + witty Agent Sensei |
 | **Loop Explorer** | **Tool calls** per step (PMS, CRM, inventory API) + memory reads/writes + Agent Sensei |
 | **Memory & Tools** | Reference cards for memory types and sector-specific tools |
+| **Multi-Agent Teaser** | Handler + Critic collaboration — light preview of agent handoffs |
+| **Week 1 Summary** | Key concepts recap from week one |
 | **Knowledge Checks** | 8 instant-feedback quizzes with sector tags (hostel, e-commerce, SaaS) |
 
 **Agent personalities:** Marco 🏝️ (Outpost-style hostels), Nina 🛒 (e-commerce support), Dex 💻 (SaaS onboarding).
@@ -47,6 +49,7 @@ AgentMastery-Hub/
 │   ├── reflection_engine.py
 │   ├── memory_tools.py
 │   ├── sensei.py
+│   ├── multi_agent_teaser.py
 │   └── quiz_engine.py
 ├── templates/             # HTML pages (Jinja2)
 ├── static/
@@ -57,7 +60,9 @@ AgentMastery-Hub/
     ├── quiz_questions.json
     ├── reflection_scenarios.json
     ├── architecture_components.json
-    └── memory_tools.json
+    ├── memory_tools.json
+    ├── week1_summary.json
+    └── multi_agent_teaser.json
 ```
 
 ## Sections
@@ -70,6 +75,8 @@ AgentMastery-Hub/
 | Business Examples | `/business-examples` | Hostel, e-commerce, online biz workflows |
 | Architecture | `/architecture` | Memory, tools, multi-agent, resilience |
 | Memory & Tools | `/memory-tools` | Memory types + CRM/inventory API reference |
+| Multi-Agent Teaser | `/multi-agent` | Handler + Critic collaboration demo |
+| Week 1 Summary | `/week1-summary` | Week 1 key concepts recap |
 | Knowledge Checks | `/knowledge-checks` | Interactive quizzes with feedback |
 | Future Modules | `/future-modules` | Placeholder roadmap |
 
@@ -88,6 +95,7 @@ AgentMastery-Hub/
 |----------|--------|---------|
 | `/api/loop/simulate` | POST | Simulate one agent loop step |
 | `/api/reflection/run` | POST | Run reflection iterations |
+| `/api/multi-agent/run` | POST | Run Handler + Critic collaboration demo |
 | `/api/quiz/check` | POST | Validate quiz answer |
 
 ## Tech Stack

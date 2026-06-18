@@ -1,0 +1,56 @@
+{
+  "title": "Week 1 Summary",
+  "subtitle": "Agent basics — what you've learned so far",
+  "sensei_opener": "🥋 Sensei: Week 1 is the foundation. If you can explain agents vs chatbots to a hostel owner in 60 seconds, you're already ahead of most vendors.",
+  "concepts": [
+    {
+      "icon": "🤖",
+      "title": "Agents vs Chatbots",
+      "summary": "Chatbots answer questions. Agents perceive, plan, act, reflect, and improve — often using tools with real side-effects.",
+      "consulting_tip": "Ask clients: 'Does your AI just talk, or does it update your PMS, CRM, or inventory?'"
+    },
+    {
+      "icon": "🔄",
+      "title": "The Agent Loop",
+      "summary": "Perceive → Plan → Act → Reflect → Improve. The loop runs continuously, not as a one-shot Q&A.",
+      "consulting_tip": "Map any client workflow to these five steps in a discovery workshop."
+    },
+    {
+      "icon": "⚡",
+      "title": "Short-Term Memory (STM)",
+      "summary": "Holds the current task: this message, this guest, this session. Cleared when the task ends.",
+      "consulting_tip": "STM is why agents feel contextual within a conversation — not magic, just scoped state."
+    },
+    {
+      "icon": "📚",
+      "title": "Long-Term Memory (LTM)",
+      "summary": "Playbooks from reflection loops. Reused automatically — less prompting each time a similar task appears.",
+      "consulting_tip": "Sell LTM as compound ROI: the agent gets cheaper to run over time, not more expensive."
+    },
+    {
+      "icon": "🔧",
+      "title": "Tools",
+      "summary": "PMS, hostel CRM, inventory APIs, knowledge bases. Agents act on systems — not just generate text.",
+      "consulting_tip": "Tool inventory is step one on every client discovery call."
+    },
+    {
+      "icon": "🪞",
+      "title": "Reflection",
+      "summary": "Structured self-critique after acting. Feeds memory updates so the next run is sharper.",
+      "consulting_tip": "Reflection is the difference between 'hope it worked' and 'prove it improved.'"
+    }
+  ],
+  "sectors": [
+    {"icon": "🏝️", "name": "Hospitality", "example": "Outpost-style hostels: booking tools + guest CRM + warm tone"},
+    {"icon": "🛒", "name": "E-Commerce", "example": "Order DB + inventory API + damage-claim playbooks"},
+    {"icon": "💻", "name": "Online Business", "example": "Analytics + help KB + onboarding rescue"}
+  ],
+  "next_week": {
+    "title": "Week 2 Preview",
+    "focus": "Deep-dive the agent loop — map real workflows step by step",
+    "links": [
+      {"label": "Loop Explorer", "path": "/loop-explorer"},
+      {"label": "Reflection Demo", "path": "/reflection-demo"}
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Week 1 Summary — AgentMastery Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+  <header class="mb-10 text-center">
+    <span class="text-sm font-medium text-brand-500 uppercase tracking-wide">Week 1</span>
+    <h1 class="text-3xl font-bold mt-2 mb-2">{{ summary.title }}</h1>
+    <p class="text-slate-600 dark:text-slate-400">{{ summary.subtitle }}</p>
+    <p class="sensei-box mt-6 max-w-2xl mx-auto text-sm">{{ summary.sensei_opener }}</p>
+  </header>
+
+  <div class="grid sm:grid-cols-2 gap-4 mb-12">
+    {% for c in summary.concepts %}
+    <div class="card">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">{{ c.icon }}</span>
+        <div>
+          <h3 class="font-semibold">{{ c.title }}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">{{ c.summary }}</p>
+          <p class="text-xs mt-3 p-2 rounded-lg bg-brand-500/5 border-l-2 border-brand-500">
+            <strong>Consulting:</strong> {{ c.consulting_tip }}
+          </p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">Sectors you're building for</h2>
+  <div class="grid sm:grid-cols-3 gap-4 mb-12">
+    {% for s in summary.sectors %}
+    <div class="card text-center">
+      <span class="text-3xl block mb-2">{{ s.icon }}</span>
+      <h3 class="font-semibold">{{ s.name }}</h3>
+      <p class="text-xs text-slate-500 mt-2">{{ s.example }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card border-brand-500/20 bg-brand-500/5">
+    <h2 class="font-bold mb-2">{{ summary.next_week.title }}</h2>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">{{ summary.next_week.focus }}</p>
+    <div class="flex flex-wrap gap-3">
+      {% for link in summary.next_week.links %}
+      <a href="{{ link.path }}" class="btn-primary text-sm">{{ link.label }} →</a>
+      {% endfor %}
+      <a href="{{ url_for('multi_agent') }}" class="btn-secondary text-sm">Multi-Agent Teaser →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
